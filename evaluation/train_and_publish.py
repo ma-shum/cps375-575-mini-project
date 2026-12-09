@@ -19,6 +19,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 
 import numpy as np
 import tinker
@@ -26,47 +27,58 @@ from tinker import types
 from tinker_cookbook import model_info, renderers
 from tinker_cookbook.supervised.data import conversation_to_datum
 from tinker_cookbook.tokenizer_utils import get_tokenizer
+from datasets import load_dataset
 
 MODEL = "Qwen/Qwen3.5-9B-Base"  # the only model allowed for the graded submission
 
 EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # TODO: TOY DATA, replace with your own training data
-DEMO_CONVERSATIONS = [
-    [
-        {"role": "user", "content": "What is 15 + 27?"},
-        {"role": "assistant", "content": "15 + 27 = 42"},
-    ],
-    [
-        {"role": "user", "content": "What is the capital of France?"},
-        {"role": "assistant", "content": "The capital of France is Paris."},
-    ],
-    [
-        {"role": "user", "content": "Write a Python function that returns the sum of two numbers."},
-        {"role": "assistant", "content": "def add(a, b):\n    return a + b"},
-    ],
-    [
-        {"role": "user", "content": "What is 8 * 7?"},
-        {"role": "assistant", "content": "8 * 7 = 56"},
-    ],
-    [
-        {"role": "user", "content": "Translate 'hello' to Spanish."},
-        {"role": "assistant", "content": "Hola"},
-    ],
-    [
-        {"role": "user", "content": "What is the square root of 144?"},
-        {"role": "assistant", "content": "The square root of 144 is 12."},
-    ],
-    [
-        {"role": "user", "content": "Write a Python function to check if a number is even."},
-        {"role": "assistant", "content": "def is_even(n):\n    return n % 2 == 0"},
-    ],
-    [
-        {"role": "user", "content": "List the first 5 prime numbers."},
-        {"role": "assistant", "content": "The first 5 prime numbers are: 2, 3, 5, 7, 11."},
-    ],
-]
+# DEMO_CONVERSATIONS = [
+#     [
+#         {"role": "user", "content": "What is 15 + 27?"},
+#         {"role": "assistant", "content": "15 + 27 = 42"},
+#     ],
+#     [
+#         {"role": "user", "content": "What is the capital of France?"},
+#         {"role": "assistant", "content": "The capital of France is Paris."},
+#     ],
+#     [
+#         {"role": "user", "content": "Write a Python function that returns the sum of two numbers."},
+#         {"role": "assistant", "content": "def add(a, b):\n    return a + b"},
+#     ],
+#     [
+#         {"role": "user", "content": "What is 8 * 7?"},
+#         {"role": "assistant", "content": "8 * 7 = 56"},
+#     ],
+#     [
+#         {"role": "user", "content": "Translate 'hello' to Spanish."},
+#         {"role": "assistant", "content": "Hola"},
+#     ],
+#     [
+#         {"role": "user", "content": "What is the square root of 144?"},
+#         {"role": "assistant", "content": "The square root of 144 is 12."},
+#     ],
+#     [
+#         {"role": "user", "content": "Write a Python function to check if a number is even."},
+#         {"role": "assistant", "content": "def is_even(n):\n    return n % 2 == 0"},
+#     ],
+#     [
+#         {"role": "user", "content": "List the first 5 prime numbers."},
+#         {"role": "assistant", "content": "The first 5 prime numbers are: 2, 3, 5, 7, 11."},
+#     ],
+# ]
 
+#Instruction Following Training Data
+ds = load_dataset("openai/gsm8k", "main")
+
+def to_convo_gsm8k(ex):
+    work, final = ex["answer"].split("####")
+    work = re.sub(r"<<.*?>>", "", work).strip()
+    return [{"role": "user", "content": ex["question"]},
+            {"role": "assistant", "content": f"{work}\nANSWER: {final.strip()}"}]
+
+if_df_convos = [to_convo_gsm8k(ex) for ex in ds["train"]]
 
 def main():
     parser = argparse.ArgumentParser(description="Train, save, and publish a checkpoint")
@@ -88,9 +100,9 @@ def main():
     # Prepare training data
     print("Preparing training data...")
     all_data = []
-    for convo in DEMO_CONVERSATIONS:
+    for convo in if_df_convos:
         datum = conversation_to_datum(
-            convo, renderer, max_length=512, train_on_what=renderers.TrainOnWhat.ALL_ASSISTANT_MESSAGES
+            convo, renderer, max_length=1024, train_on_what=renderers.TrainOnWhat.ALL_ASSISTANT_MESSAGES
         )
         all_data.append(datum)
     print(f"  {len(all_data)} training examples prepared")
