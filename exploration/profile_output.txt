@@ -1,0 +1,145 @@
+Read 50 files with 8 processes in 240 seconds.
+
+ROWS PROFILED: 5,000,000 in 50 files
+
+1. COMPOSITION
+   generic, self-instruct        1,671,130   33.4%
+   generic, evol-instruct        1,943,221   38.9%
+   algorithmic, self-instruct      982,393   19.6%
+   algorithmic, evol-instruct      403,256    8.1%
+   The files are not shuffled. Share of evol-instruct rows per file: 0% to 100%; algorithmic: 0% to 100%.
+
+2. UNIT TESTS (written and run by the dataset's authors)
+   tests per row: {10: 5000000}
+   rows whose tests are all plain assert statements:  93.3%
+   tests passed     all rows   generic   algorithmic   self-instruct   evol-instruct
+   0                   23.1%     23.3%         22.4%           19.7%           26.8%
+   1 to 5              15.8%     16.1%         15.2%            8.2%           24.5%
+   6 to 9              28.3%     28.4%         28.0%           28.0%           28.6%
+   all                 32.8%     32.2%         34.4%           44.1%           20.0%
+
+3. LLM JUDGE (scores 1 to 5; 0 = unreadable)
+   criterion                    0       1       2       3       4       5
+   requirement_conformance    0.0%    0.1%    1.3%    6.7%   21.3%   70.6%
+   logical_correctness        0.0%    0.1%    0.9%    8.4%   19.2%   71.5%
+   edge_case_consideration    0.0%    0.7%   13.5%   27.1%   36.4%   22.3%
+                                   all rows   all tests pass   no test passes   generic   algorithmic   self-instruct   evol-instruct
+   all three scores = 5              22.1%           27.1%            14.6%     23.6%         18.2%           22.8%           21.4%
+   logical_correctness = 5           71.5%           84.1%            63.1%     71.6%         71.0%           85.7%           55.3%
+   requirement_conformance = 5       70.6%           82.3%            62.9%     70.8%         70.0%           86.2%           52.9%
+   edge_case_consideration = 5       22.3%           27.3%            14.8%     23.8%         18.4%           22.9%           21.6%
+   all tests pass:  40.2% of rows the judge gave three 5s,  30.7% of the others
+
+4. SHAPE OF THE ANSWER                               all rows   all tests pass   no test passes   generic   algorithmic
+   exactly one ```python block                        100.0%          100.0%           100.0%    100.0%        100.0%
+   text outside the first block                         0.0%            0.0%             0.0%      0.0%          0.0%
+   first block is valid Python                        100.0%          100.0%           100.0%    100.0%        100.0%
+   defines exactly one top-level function              77.8%           77.7%            72.9%     80.1%         71.6%
+   defines two or more top-level functions             10.4%            6.4%            17.3%      8.6%         15.1%
+   defines a class                                     11.9%           15.9%             9.8%     11.3%         13.3%
+   top-level calls (code that runs on import)          37.0%           37.7%            35.4%     29.1%         57.7%
+   ... all after the last definition (examples)        35.7%           36.0%            32.9%     27.9%         56.2%
+   has an `if __name__ == '__main__'` guard             4.8%            3.6%            13.3%      3.9%          7.3%
+   reads keyboard input (input() or sys.stdin)          3.3%            0.1%            13.8%      1.9%          7.0%
+   imports outside the standard library                 7.6%            1.5%            30.2%      9.1%          3.7%
+   tests call a name the code defines                  97.9%           98.8%            94.2%     98.1%         97.2%
+   ... and the problem text mentions that name         52.9%           58.3%            45.6%     65.2%         20.7%
+
+5. SIZE AND DIFFICULTY                 percentile:     5th    25th    50th    75th    95th    99th
+   characters in the problem    all              432     605     778   1,017   1,495   1,946
+   characters in the problem    generic          474     651     830   1,076   1,556   2,014
+   characters in the problem    algorithmic      369     520     653     840   1,238   1,658
+   characters in the answer     all              424     634     870   1,236   2,098   2,983
+   characters in the answer     generic          438     648     883   1,234   2,061   2,954
+   characters in the answer     algorithmic      391     600     834   1,241   2,184   3,045
+   characters, problem + answer all              938   1,296   1,684   2,244   3,379   4,473
+   characters, problem + answer generic          994   1,355   1,748   2,300   3,411   4,506
+   characters, problem + answer algorithmic      836   1,160   1,512   2,064   3,282   4,384
+   code lines (non-blank)       all               11      16      21      30      52      75
+   code lines (non-blank)       generic           11      16      21      29      49      73
+   code lines (non-blank)       algorithmic       11      16      22      33      57      79
+   branches and loops           all                0       1       3       5      11      17
+   branches and loops           generic            0       1       3       5      10      16
+   branches and loops           algorithmic        0       1       3       6      12      19
+   Rows longer than about 512 / 1,024 / 2,048 tokens (ASSUMING 3.5 characters per token):  44.0% /   3.7% /   0.0%
+   Quality labels by answer length    share of rows   all tests pass   judge gives three 5s
+   10 code lines or fewer                      4.3%           54.7%                  22.1%
+   11 to 20                                   41.8%           40.5%                  22.0%
+   21 to 30                                   29.4%           27.2%                  23.6%
+   31 to 50                                   19.0%           22.5%                  21.7%
+   more than 50                                5.5%           22.8%                  16.2%
+
+6. REPETITION
+   distinct problem texts: 4,870,635; rows that repeat an earlier text: 129,365
+   distinct tested names: 759,494 across 4,893,563 rows that have one
+   rows whose tested name is used by at least 10 rows:  73.8%; by at least 100 rows:  56.3%
+   most common tested names: BankAccount (64,306), Book (59,072), is_palindrome (38,473), fibonacci (30,503), factorial (29,623), Employee (29,179), Car (28,654), remove_duplicates (23,481), count_words (23,048), Rectangle (18,510), Stack (18,378), find_common_elements (17,475), extract_emails (16,259), binary_search (13,834), count_vowels (13,744)
+
+7. FILTER FUNNEL (each line adds one condition to the ones above it)
+   condition                                                              rows kept   of all   generic   algorithmic
+   all rows                                                              5,000,000   100.0%  3,614,351     1,385,649
+   all unit tests pass                                                   1,641,305    32.8%  1,164,585       476,720
+   judge: requirement_conformance = 5 and logical_correctness = 5        1,321,086    26.4%   932,708       388,378
+   judge: edge_case_consideration is 4 or 5                              1,054,671    21.1%   747,855       306,816
+   one valid python block and nothing outside it                         1,054,671    21.1%   747,855       306,816
+   definitions only: no input(), no top-level calls, no main guard         632,865    12.7%   502,604       130,261
+   standard-library imports only                                           632,551    12.7%   502,301       130,250
+   tests call a name the code defines                                      632,094    12.6%   501,945       130,149
+   functions only, no class                                                530,638    10.6%   431,551        99,087
+   at most 40 code lines and 1,500 problem characters                      511,720    10.2%   413,997        97,723
+   first row with its problem text (exact repeats dropped)                 483,735     9.7%   398,935        84,800
+   Among the rows kept: evol-instruct  39.2%; code lines at the 5th/25th/50th/75th/95th/99th percentile:      9      13      16      21      31      37
+   Distinct tested names among the rows kept: 91,880; the problem text mentions the tested name in  68.4% of them
+   Characters, problem + answer, among the rows kept (5th/25th/50th/75th/95th/99th percentile):    824   1,068   1,299   1,622   2,213   2,636
+   Rows left if at most 1 per tested name were kept: 91,880
+   Rows left if at most 5 per tested name were kept: 155,829
+   Rows left if at most 20 per tested name were kept: 212,327
+   Most common tested names among the rows kept: factorial (8,433), fibonacci (7,545), is_palindrome (6,587), binary_search (5,700), remove_duplicates (5,537), merge_sort (4,763), is_prime (4,599), find_common_elements (4,432), parse_json (3,458), count_words (2,758)
+   Rows kept per file: 2,804 to 14,031, so draw from all files and not from the first ones
+   If trailing example usage were cut off instead of dropping those rows, the funnel would keep 815,077 rows
+
+   The same conditions one at a time (share of all rows that pass each):
+   all unit tests pass                                                   32.8%
+   judge: requirement_conformance = 5 and logical_correctness = 5        68.7%
+   judge: edge_case_consideration is 4 or 5                              58.7%
+   one valid python block and nothing outside it                        100.0%
+   definitions only: no input(), no top-level calls, no main guard       58.7%
+   standard-library imports only                                         92.4%
+   tests call a name the code defines                                    97.9%
+   functions only, no class                                              88.1%
+   at most 40 code lines and 1,500 problem characters                    85.7%
+   first row with its problem text (exact repeats dropped)               97.4%
+
+8. NUMBERS FOR THE DATA-PREPARATION SPEC (a second implementation should reproduce them)
+   rows where (average_test_score == 1.0) disagrees with (every test status is 'pass'): 0
+   rows with a line that starts with 'User:' or 'Assistant:' in the problem or the answer: 139
+   every condition of section 7 except the repeats line                    511,720
+   all ten tests are plain assert statements                               502,640
+   no line starts with 'User:' or 'Assistant:'                             502,635
+   one row per problem text, counted among those rows (the pool)           480,581
+   pool: 90,999 distinct tested names; the problem text mentions the tested name in  67.5% of rows
+   pool: evol-instruct  39.0%, algorithmic  18.0%
+   pool: characters, problem + answer (5th/25th/50th/75th/95th/99th percentile):    826   1,067   1,296   1,619   2,208   2,632; largest 4,940
+   pool: rows with at most N code lines -> 8: 21,312, 10: 60,401, 12: 107,057, 14: 173,312, 16: 243,146, 18: 308,548, 20: 359,459, 25: 426,485, 30: 456,147, 35: 473,011, 40: 480,581
+   pool: rows left at no more than 1 per tested name: 90,999
+   pool: rows left at no more than 2 per tested name: 119,600
+   pool: rows left at no more than 3 per tested name: 135,158
+   pool: rows left at no more than 5 per tested name: 154,276
+   pool: rows left at no more than 10 per tested name: 181,409
+   3 per tested name, first three in file order: evol-instruct  76.5%, algorithmic  10.7%, problem mentions the tested name  69.6%
+   3 per tested name, first three in file order: rows with at most N code lines -> 8: 5,061, 10: 15,021, 12: 27,875, 14: 45,115, 16: 64,226, 18: 81,345, 20: 94,992, 25: 116,807, 30: 127,447, 35: 132,608, 40: 135,158
+   3 per tested name, three picked by a hash: evol-instruct  77.3%, algorithmic   9.6%, problem mentions the tested name  69.8%
+   3 per tested name, three picked by a hash: rows with at most N code lines -> 8: 5,028, 10: 14,867, 12: 27,684, 14: 44,956, 16: 64,067, 18: 81,158, 20: 94,882, 25: 116,788, 30: 127,461, 35: 132,631, 40: 135,158
+   pool: most common tested names: factorial (7,727), fibonacci (7,328), is_palindrome (7,172), binary_search (5,767), remove_duplicates (5,724), merge_sort (4,829), is_prime (4,684), find_common_elements (4,504), parse_json (3,443), count_words (2,760), find_prime_factors (2,717), calculate_average (2,692)
+   pool: rows held by the 10 / 100 / 1,000 / 10,000 most common tested names: 53,938 / 158,269 / 277,428 / 374,703
+   pool, evol-instruct rows: 187,326, with 76,248 distinct tested names;  54.6% of them test a name that more than 3 rows of the pool test
+   pool, other rows: 293,255, with 20,597 distinct tested names;  93.9% of them test a name that more than 3 rows of the pool test
+   pool, by the limit on rows per tested name (rows picked by a hash; short = 12 code lines or fewer, long = 21 to 40):
+      at most 1     90,999 rows; evol-instruct  80.4%, algorithmic   9.0%, problem mentions the tested name  68.8%; short / medium / long 17,819 / 45,236 / 27,944
+      at most 2    119,600 rows; evol-instruct  78.8%, algorithmic   9.3%, problem mentions the tested name  69.7%; short / medium / long 24,111 / 59,550 / 35,939
+      at most 3    135,158 rows; evol-instruct  77.3%, algorithmic   9.6%, problem mentions the tested name  69.8%; short / medium / long 27,684 / 67,198 / 40,276
+      at most 5    154,276 rows; evol-instruct  75.0%, algorithmic  10.2%, problem mentions the tested name  69.8%; short / medium / long 32,229 / 76,634 / 45,413
+      at most 10   181,409 rows; evol-instruct  71.3%, algorithmic  11.1%, problem mentions the tested name  69.7%; short / medium / long 38,809 / 90,140 / 52,460
+      at most 20   210,374 rows; evol-instruct  67.2%, algorithmic  12.0%, problem mentions the tested name  69.4%; short / medium / long 46,107 / 104,568 / 59,699
+      at most 50   253,153 rows; evol-instruct  61.7%, algorithmic  13.2%, problem mentions the tested name  68.9%; short / medium / long 56,912 / 126,387 / 69,854
+      no limit     480,581 rows; evol-instruct  39.0%, algorithmic  18.0%, problem mentions the tested name  67.5%; short / medium / long 107,057 / 252,402 / 121,122
