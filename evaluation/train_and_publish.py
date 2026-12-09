@@ -12,10 +12,13 @@ on the eight conversations below. Its Tinker calls, its loss and its publishing 
   - an optional learning-rate schedule, and an optional expiry for the checkpoints of test runs
   - --dry_run shows what a run would train on and what it would cost, and sends nothing to Tinker
   - every run writes its settings, token counts and losses to evaluation/training_runs/
+  - the training state is saved next to the weights for sampling, so that a later training stage (such as
+    RL) can continue from this run; --no_save_state leaves it out
 
 Without --train_file the script trains on the toy conversations, as the starter did.
 
-AI use: the additions were written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06.
+AI use: the additions were written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06, and the
+saving of the training state on 2026-12-09.
 
 Usage (from the repository root, with the virtual environment active):
     # What a run would train on and cost. Sends nothing to Tinker and spends nothing.
@@ -264,6 +267,25 @@ def train(tc, train_data, eval_data, num_steps, batch_size, lr, lr_schedule, see
     return training_losses, held_out_losses
 
 
+def save_checkpoints(tc, name, ttl_seconds, with_state):
+    """Save what was trained, under one name. Returns two paths.
+
+    The first path is that of the weights for sampling: what the evaluation loads and what gets published.
+    The second is that of the training state: what a later training stage continues from, with
+    tinker.ServiceClient().create_training_client_from_state(path). Tinker's documentation shows continuing
+    from a training state only. It is None with with_state=False, and when saving the state fails: by then
+    the run is paid for, so its weights and its record are kept and the failure is printed.
+    """
+    checkpoint_path = tc.save_weights_for_sampler(name=name, ttl_seconds=ttl_seconds).result().path
+    state_path = None
+    if with_state:
+        try:
+            state_path = tc.save_state(name=name, ttl_seconds=ttl_seconds).result().path
+        except Exception as error:
+            print(f"  The training state could not be saved: {error}")
+    return checkpoint_path, state_path
+
+
 # ---------------------------------------------------------------------------------------------------------
 # The command line
 # ---------------------------------------------------------------------------------------------------------
@@ -296,6 +318,8 @@ def read_arguments():
                         help="Let the checkpoint expire after this many days, for test runs "
                              "(default: it never expires, which the final checkpoint needs)")
     parser.add_argument("--no_publish", action="store_true", help="Skip publishing")
+    parser.add_argument("--no_save_state", action="store_true",
+                        help="Skip saving the training state, which a later training stage (RL) continues from")
     parser.add_argument("--dry_run", action="store_true",
                         help="Prepare the data, print the plan and its estimated cost, and stop before Tinker")
     args = parser.parse_args()
@@ -371,7 +395,8 @@ def main():
         print(f"  Held-out loss: {n_evaluations} times on {len(eval_data)} examples, {tokens_to_evaluate:,} tokens")
     print(f"  Estimated cost: ${estimated_cost:.2f} (at ${PRICE_PER_MILLION_TOKENS} per million tokens)")
     expiry = "never expires" if args.ttl_days is None else f"expires after {args.ttl_days:g} days"
-    print(f"  Checkpoint: '{args.checkpoint_name}', {expiry}, {'not published' if args.no_publish else 'published'}")
+    print(f"  Checkpoint: '{args.checkpoint_name}', {expiry}, {'not published' if args.no_publish else 'published'}, "
+          f"{'no training state' if args.no_save_state else 'with its training state'}")
     if args.dry_run:
         print("\nDry run: nothing was sent to Tinker.")
         return
@@ -394,9 +419,10 @@ def main():
     # Save checkpoint
     print(f"\nSaving checkpoint '{args.checkpoint_name}'...")
     ttl_seconds = None if args.ttl_days is None else int(args.ttl_days * 24 * 3600)
-    ckpt = tc.save_weights_for_sampler(name=args.checkpoint_name, ttl_seconds=ttl_seconds).result()
-    checkpoint_path = ckpt.path
+    checkpoint_path, state_path = save_checkpoints(tc, args.checkpoint_name, ttl_seconds, not args.no_save_state)
     print(f"  Checkpoint saved: {checkpoint_path}")
+    if state_path:
+        print(f"  Training state saved: {state_path}")
 
     # Publish
     if not args.no_publish:
@@ -410,6 +436,7 @@ def main():
     # Save checkpoint info
     info = {
         "checkpoint_path": checkpoint_path,
+        "training_state_path": state_path,
         "base_model": MODEL,
         "renderer_name": renderer_name,
         "training": {
@@ -455,6 +482,9 @@ def main():
 
     print(f"\nNext: evaluate your checkpoint with")
     print(f"  python -m evaluation.eval_all --checkpoint_path \"{checkpoint_path}\" --base_model {MODEL}")
+    if state_path:
+        print("To train further from this run, load its training state:")
+        print(f"  tinker.ServiceClient().create_training_client_from_state(\"{state_path}\")")
 
 
 if __name__ == "__main__":

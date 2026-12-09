@@ -6,12 +6,15 @@ Run from the repository root with the virtual environment active:
 
 The tests need no data, no download and no Tinker key: Tinker is replaced by a stand-in that notes the
 requests it gets and the order in which their results are read. Not covered: prepare_examples, which needs
-the model's tokenizer (the script's --dry_run runs it on a real file), and the steps that save and publish
-a checkpoint, which need Tinker.
+the model's tokenizer (the script's --dry_run runs it on a real file), and the step that publishes a
+checkpoint, which needs Tinker.
 
-AI use: written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06.
+AI use: written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06; the test of save_checkpoints
+on 2026-12-09.
 """
 
+import contextlib
+import io
 import json
 import sys
 from pathlib import Path
@@ -61,6 +64,13 @@ class Future:
         return self.value
 
 
+class Saved:
+    """Stands in for what Tinker returns when something is saved: its path."""
+
+    def __init__(self, path):
+        self.path = path
+
+
 class StandInClient:
     """Stands in for Tinker's training client. It notes every request, in the order sent.
     The loss it reports is 1.0 for the first training step, 1.1 for the second, and so on; 2.0 on held-out data."""
@@ -69,6 +79,17 @@ class StandInClient:
         self.events = []          # ("send", "forward_backward 0"), ("read", "forward_backward 0"), ...
         self.batches = []         # the names of the examples of every training step
         self.learning_rates = []  # the learning rate of every optimizer step
+        self.state_fails = False  # True: saving the training state raises an error
+
+    def save_weights_for_sampler(self, name, ttl_seconds=None):
+        self.events.append(("send", f"save sampler weights '{name}', ttl {ttl_seconds}"))
+        return Future(self, "sampler weights", Saved(f"tinker://made-up-run/sampler_weights/{name}"))
+
+    def save_state(self, name, ttl_seconds=None):
+        self.events.append(("send", f"save state '{name}', ttl {ttl_seconds}"))
+        if self.state_fails:
+            raise RuntimeError("a made-up failure")
+        return Future(self, "state", Saved(f"tinker://made-up-run/weights/{name}"))
 
     def forward_backward(self, batch, loss_fn):
         label = f"forward_backward {len(self.batches)}"
@@ -219,6 +240,29 @@ def test_train_measures_the_held_out_loss_between_steps():
     events = client.events
     assert events.index(("read", "optim_step 1")) < events.index(("send", "forward after 2 steps"))
     assert events.index(("read", "optim_step 3")) < events.index(("send", "forward after 4 steps"))
+
+
+def test_save_checkpoints():
+    sampler_path, state_path = "tinker://made-up-run/sampler_weights/mix", "tinker://made-up-run/weights/mix"
+
+    # both are saved, under the same name and with the same expiry
+    client = StandInClient()
+    assert tp.save_checkpoints(client, "mix", ttl_seconds=3600, with_state=True) == (sampler_path, state_path)
+    sent = [label for kind, label in client.events if kind == "send"]
+    assert sent == ["save sampler weights 'mix', ttl 3600", "save state 'mix', ttl 3600"]
+
+    # without the state, Tinker is not asked for it
+    client = StandInClient()
+    assert tp.save_checkpoints(client, "mix", ttl_seconds=None, with_state=False) == (sampler_path, None)
+    assert [label for kind, label in client.events if kind == "send"] == ["save sampler weights 'mix', ttl None"]
+
+    # a state that cannot be saved does not cost the run its weights, and the failure is printed
+    client = StandInClient()
+    client.state_fails = True
+    printed = io.StringIO()
+    with contextlib.redirect_stdout(printed):
+        assert tp.save_checkpoints(client, "mix", ttl_seconds=None, with_state=True) == (sampler_path, None)
+    assert "could not be saved: a made-up failure" in printed.getvalue()
 
 
 if __name__ == "__main__":
