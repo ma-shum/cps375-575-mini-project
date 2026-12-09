@@ -5,8 +5,10 @@ EXPLORATION ONLY. The script reads the data and prints counts and distributions 
 to filter it. It writes no training data and calls no API, so running it costs nothing.
 
 Written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06 as an exploration step for the
-mini-project. It is not the data-preparation script. Section 8 of the report and the --row-id option
-were added the same day: they give a hand-written data-preparation script numbers to be checked against.
+mini-project. It is not the data-preparation script. "The report" in this file means the text that this
+script prints (a saved copy is exploration/profile_output.txt), not the course report. Section 8 of it
+and the --row-id option were added the same day: they give numbers that a second implementation, the
+data-preparation script (data_preparation/prepare_opencodeinstruct.py), should reproduce.
 
 Usage, from the repository root with the virtual environment active:
     python exploration/profile_opencodeinstruct.py /path/to/OpenCodeInstruct/data

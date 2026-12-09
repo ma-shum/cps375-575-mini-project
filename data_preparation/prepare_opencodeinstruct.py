@@ -35,8 +35,7 @@ Course rules that this script is built around (PROJECT.md):
     1. Train only on a dataset's training split. OpenCodeInstruct has one split, "train".
     2. Never use an IFEval, MATH-500 or MBPP example in training. Part E reads MBPP only to remove rows.
 
-AI use: written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06, from the design in
-exploration/data_prep_spec.md. Disclose it in the report.
+AI use: written by Claude (Claude Code, model claude-fable-5-2) on 2026-12-06.
 """
 
 import argparse
