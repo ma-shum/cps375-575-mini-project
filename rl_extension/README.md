@@ -18,6 +18,8 @@ report text: the report is written by the team by hand (`PROJECT.md`).
 |---|---|
 | `train_rl.py` | The script. Its header says what a run does, step by step. |
 | `test_train_rl.py` | 24 unit tests. No key, no credits: Tinker is replaced by stand-ins. One test needs the model's tokenizer and is skipped if it cannot be loaded. |
+| `compare_results.py` | Reads what the evaluation wrote for several checkpoints (the result files and Inspect's logs) and prints the tables of "Benchmark evaluations" below. No key, no credits, no network. Its header says how each number is computed. |
+| `test_compare_results.py` | 13 unit tests of `compare_results.py`. They need no Inspect logs. One reads the three result files and is skipped where they are missing. |
 | `runs/` | Made by a run: one JSON record per run (settings, checkpoint paths, the numbers of every step). |
 | `results/` | Made by the project's evaluation (`evaluation/eval_all.py` with `--output_path`): one JSON file per evaluated checkpoint, with its path, the settings, the scores and, for every problem, an id and right or wrong (no text). |
 
@@ -120,8 +122,19 @@ with the project's evaluation and its fixed settings (temperature 0, top_p 1.0, 
 1,024 tokens per answer for IFEval and 4,096 for MATH-500 and MBPP):
 
 ```bash
-python -m evaluation.eval_all --checkpoint_path "<path>" --base_model Qwen/Qwen3.5-9B-Base --output_path rl_extension/results/<name>.json
+python -m evaluation.eval_all --checkpoint_path "<path>" --base_model Qwen/Qwen3.5-9B-Base --output_path rl_extension/results/<name>.json --log_dir evaluation/inspect-logs/<folder>
 ```
+
+`--log_dir` gives Inspect's logs of an evaluation a folder of their own. The tables of this section are printed
+by `compare_results.py`, which reads the three result files and, for the counts further down, these logs:
+
+```bash
+python rl_extension/compare_results.py              # no key, no network; about 15 seconds
+python rl_extension/compare_results.py --no_logs    # the scores and the pairs only, from the result files
+python rl_extension/test_compare_results.py         # its unit tests
+```
+
+Which evaluations it compares is the table `EVALUATIONS` at its top. The first entry is the baseline.
 
 | Checkpoint | IFEval (541 prompts) | MATH-500 (500 problems) | MBPP (257 problems) | Result file |
 |---|---|---|---|---|
@@ -149,7 +162,9 @@ The same problems, compared with the SFT baseline pair by pair:
 For IFEval the four counts are of prompts on which every instruction was followed (the strict rule), and the
 difference is that of the final score. The counts can be recounted from the result files. The intervals come
 from drawing the benchmark's problems again with replacement 10,000 times, the same draw for both checkpoints
-(a script that is not in this repository computed them).
+(`compare_results.py`, seed 575). It also prints an exact two-sided p-value for the two "only in" counts of
+every row (McNemar's test): below 0.001 in the four rows of IFEval and MATH-500, 0.832 and 0.523 in the two
+rows of MBPP.
 
 How to read these numbers:
 
@@ -166,7 +181,9 @@ How to read these numbers:
   script's own; what they share with the evaluation's prompt is the form of the last line, `ANSWER: ...`.
 
 Counts from Inspect's logs of the three evaluations (`evaluation/inspect-logs/`, which is not in the
-repository), made by scripts that print counts only and are not in the repository either:
+repository), made by `compare_results.py`. It takes numbers and labels from a log and prints counts only. It
+prints more rows than are shown here: MATH-500 by subject, and IFEval by the number of instructions of a
+prompt and by group of instructions:
 
 | | SFT baseline | `rl-gsm8k` | `rl-math` |
 |---|---|---|---|
@@ -259,6 +276,19 @@ Checked on 2026-12-09, offline and with an empty key:
   their records keep whole (a record keeps at most 2,000 characters of an answer): the same verdict as in
   the record for each of them.
 
+Checked for `compare_results.py` on 2026-12-09, offline:
+
+- its 13 unit tests pass, and they fail on each of 47 deliberately broken versions of the script (a count
+  taken from the wrong column, redraws that are not paired, a 90% interval, a one-sided p-value, a limit that
+  is off by one, a split made by another checkpoint than the baseline, and others);
+- a run of it on the three evaluations prints the numbers of every table in "Benchmark evaluations": a script
+  compared the 26 table rows that hold its numbers (all but the row of thresholds), and the numbers in the
+  running text were compared by eye;
+- the unit tests cover its stops: a result file whose samples do not give the score in the file, or that
+  lacks a benchmark; two result files with different problems; a log that disagrees with the result file; a
+  sample that failed in the evaluation. Not covered by a test: the reading of the log files themselves
+  (`read_logs`), the printing, and the stop when two evaluations were made with different settings.
+
 Tried on Tinker on 2026-12-09:
 
 - the two `--only_load` checks named above;
@@ -317,6 +347,11 @@ How to read these numbers:
   3.5 points at MATH's. The gain of the MATH run (from 51.5% to 70.0% on the same 200 problems) is several
   times that, and nearly all of it came in the first 10 steps. The gain of the GSM8K run (from 87.0% to
   92.5%) is not far above it.
+- After step 10 the held-out accuracy no longer moves by more than 2 problems of 200 in the GSM8K run and by
+  more than 3 of 200 in the MATH run. Of the steps' estimated cost, $1.84 of $6.48 (GSM8K) and $3.46 of $16.85
+  (MATH) fell on the first 10 steps. Held-out accuracy was measured every 10 steps only, so the records do
+  not say where within the first 10 steps the gain came. Whether the benchmark scores were reached as early
+  is not known: the checkpoints saved after steps 10, 20 and 30 were not evaluated.
 - The held-out problems of a run come from the training split of its own dataset. They are asked with this
   script's prompt wordings and with at most 512 or 1,024 tokens per answer. The benchmark asks other
   problems, with another prompt, and allows 4,096 tokens. In its author's evaluation the SFT checkpoint has
