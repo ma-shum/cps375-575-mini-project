@@ -344,6 +344,7 @@ def test_one_step_samples_rewards_and_learns():
     assert close(numbers["answer_line_share"], 11 / 12) and close(numbers["ended_share"], 11 / 12)
     assert close(numbers["mean_reward"], (1 + 0 - 0.1 + 1 + 4 * 1 + 4 * 0) / 12)
     assert numbers["problems_with_signal"] == 1 and numbers["answers_trained_on"] == 4
+    assert numbers["problems_all_right"] == 1 and numbers["problems_all_wrong"] == 1
 
     # one update with Tinker's loss for RL, on the four answers of the one problem whose answers differ
     assert len(tc.batches) == 1 and tc.loss_fns == ["importance_sampling"] and tc.learning_rates == [4e-5]
@@ -375,6 +376,7 @@ def test_a_step_without_signal_makes_no_update():
                           group_size=4, max_tokens=64, learning_rate=4e-5, format_penalty=0.1)
     assert tc.batches == [] and tc.learning_rates == []
     assert numbers["problems_with_signal"] == 0 and numbers["answers_trained_on"] == 0
+    assert numbers["problems_all_right"] == 1 and numbers["problems_all_wrong"] == 1
     assert numbers["trained_tokens"] == 0 and close(numbers["accuracy"], 0.5)
 
 
@@ -393,6 +395,22 @@ def test_the_format_penalty_tells_wrong_answers_apart():
                 group_size=2, max_tokens=64, learning_rate=4e-5, format_penalty=0.1)
     with_line, without_line = (datum.loss_fn_inputs["advantages"].tolist()[-1] for datum in tc.batches[0])
     assert close(with_line, 0.05) and close(without_line, -0.05)
+
+
+def test_a_step_counts_the_problems_with_all_answers_right_and_with_none_right():
+    wrong_two_ways = {"id": "wrong-two-ways", "question": "What is 6 + 7?", "gold": "13"}
+    answers = {**ANSWERS, prompt_text(wrong_two_ways): ["ANSWER: 12" + STOP, "It is twelve"] * 2}
+    problems = [MIXED, ALL_RIGHT, ALL_WRONG, NO_LINE, wrong_two_ways]
+    prompts = [prompt_of(problem) for problem in problems]
+    # Every answer is right on one problem, and no answer is right on three. With the format penalty one of
+    # the three still gives a signal, because only some of its answers have an answer line: it is counted as
+    # all wrong all the same. The two counts do not depend on the penalty.
+    for penalty, n_with_signal in [(0.1, 2), (0.0, 1)]:
+        tc = StandInTrainingClient(answers)
+        numbers = rl.run_step(tc, tc.save_weights_and_get_sampling_client().result(), RENDERER, problems, prompts,
+                              group_size=4, max_tokens=64, learning_rate=4e-5, format_penalty=penalty)
+        assert numbers["problems"] == 5 and numbers["problems_with_signal"] == n_with_signal
+        assert numbers["problems_all_right"] == 1 and numbers["problems_all_wrong"] == 3
 
 
 def test_held_out_accuracy():
@@ -424,9 +442,17 @@ def test_the_loop():
     held_out = [ALL_RIGHT, ALL_WRONG]
     prompts = {problem["id"]: prompt_of(problem) for problem in [MIXED, ALL_RIGHT, ALL_WRONG]}
     progress = empty_progress()
-    with contextlib.redirect_stdout(io.StringIO()):
+    printed = io.StringIO()
+    with contextlib.redirect_stdout(printed):
         rl.train(tc, RENDERER, batches, prompts, held_out, group_size=4, max_tokens=64, learning_rate=4e-5,
                  format_penalty=0.1, eval_every=2, save_every=2, checkpoint_name="trial", progress=progress)
+
+    # the line printed for a step says why a problem gave no signal: every answer right, or none
+    step_lines = [line for line in printed.getvalue().splitlines() if line.strip().startswith("Step ")]
+    assert len(step_lines) == 5
+    assert "signal in 1/1 problems (all right in 0, all wrong in 0)" in step_lines[0]
+    assert "signal in 0/1 problems (all right in 1, all wrong in 0)" in step_lines[1]
+    assert "signal in 0/1 problems (all right in 0, all wrong in 1)" in step_lines[3]
 
     # a new sampling client before every step, and one for the last measurement, each from the weights of
     # that moment: steps 1, 3 and 5 have a signal and update the weights

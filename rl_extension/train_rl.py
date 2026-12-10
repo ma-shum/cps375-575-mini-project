@@ -1,7 +1,8 @@
 """
 Reinforcement learning on math word problems: a training stage after SFT (the CPS 575 extension).
 
-TENTATIVE: prepared for the team to discuss. No run has been made with this script yet.
+TENTATIVE: prepared for the team to discuss. Tried on Tinker so far (2026-12-09): two load-only checks and
+one trial of 2 steps. No run of full size has been made with this script yet.
 
 What a run does, in five steps:
 
@@ -326,6 +327,10 @@ def run_step(tc, sampling_client, renderer, problems, prompts, group_size, max_t
 
     `prompts` are the problems' prompts, in the same order. All sampling requests are sent before the first
     result is read, so that Tinker can work on them at the same time.
+
+    Two of the numbers say why a problem gave no signal: on how many problems every sampled answer was right
+    (the problem is too easy for the model), and on how many none was (too hard). A problem without a right
+    answer still gives a signal if only some of its answers have an answer line.
     """
     sampling_params = types.SamplingParams(max_tokens=max_tokens, temperature=SAMPLING_TEMPERATURE,
                                            stop=renderer.get_stop_sequences())
@@ -334,18 +339,24 @@ def run_step(tc, sampling_client, renderer, problems, prompts, group_size, max_t
 
     examples, all_rewards = [], []
     n_right = n_answer_lines = n_ended = n_with_signal = sampled_tokens = trained_tokens = 0
+    n_all_right = n_all_wrong = 0       # problems on which every sampled answer was right, or none was
     for problem, prompt, future in zip(problems, prompts, futures):
         sequences = future.result().sequences
         rewards = []
+        n_right_here = 0
         for sequence in sequences:
             text, ended = response_text(renderer, sequence.tokens)
             has_answer_line, is_right = grade(text, problem["gold"])
             rewards.append(reward(has_answer_line, is_right, format_penalty))
             n_right += is_right
+            n_right_here += is_right
             n_answer_lines += has_answer_line
             n_ended += ended
             sampled_tokens += len(sequence.tokens)
         all_rewards.extend(rewards)
+        if sequences:
+            n_all_right += n_right_here == len(sequences)
+            n_all_wrong += n_right_here == 0
         if len(set(rewards)) < 2:
             continue  # every answer of the group got the same reward: nothing to learn from this problem
         n_with_signal += 1
@@ -374,6 +385,8 @@ def run_step(tc, sampling_client, renderer, problems, prompts, group_size, max_t
         "answer_line_share": share(n_answer_lines),
         "ended_share": share(n_ended),
         "problems_with_signal": n_with_signal,
+        "problems_all_right": n_all_right,
+        "problems_all_wrong": n_all_wrong,
         "answers_trained_on": len(examples),
         "prompt_tokens": sum(prompt.length for prompt in prompts) * group_size,
         "sampled_tokens": sampled_tokens,
@@ -451,6 +464,7 @@ def train(tc, renderer, batches, prompts, held_out_problems, group_size, max_tok
         print(f"  Step {step + 1}/{num_steps} | mean reward {numbers['mean_reward']:.3f} "
               f"| right {numbers['accuracy']:.0%} | answer line {numbers['answer_line_share']:.0%} "
               f"| signal in {numbers['problems_with_signal']}/{numbers['problems']} problems "
+              f"(all right in {numbers['problems_all_right']}, all wrong in {numbers['problems_all_wrong']}) "
               f"| trained on {numbers['answers_trained_on']} answers | {numbers['seconds']:.0f} s")
 
     if num_steps in eval_points:
@@ -591,8 +605,9 @@ def main():
     print("\nPlan")
     print(f"  Start: {start}")
     if args.load_state and "/sampler_weights/" in args.load_state:
-        print("    Note: this path holds weights for sampling. A training state has /weights/ in its path. "
-              "Whether Tinker starts a training run from it is not known: try --only_load first.")
+        print("    Note: this path holds weights for sampling (a training state has /weights/ in its path). "
+              "Tinker starts a training run from such a path: tried on 2026-12-09, with a checkpoint of the "
+              "same account and with a published checkpoint of another account.")
     print(f"  Steps: {len(batches)}, each on {args.problems_per_step} problems x {args.group_size} answers "
           f"({n_answers:,} answers in all; {len(lengths) / len(training_problems):.2f} passes over the problems)")
     print(f"  Learning rate: {args.lr} | loss: {LOSS_FN} | sampling temperature: {SAMPLING_TEMPERATURE} "
