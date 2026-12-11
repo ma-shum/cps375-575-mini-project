@@ -1,0 +1,206 @@
+{
+  "dataset": "allenai/tulu-3-sft-mixture",
+  "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+  "source_split": "train",
+  "model": "Qwen/Qwen3.5-9B-Base",
+  "renderer": "role_colon",
+  "tokenizer_revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+  "seed": 575,
+  "pool_factor": 6,
+  "max_length": 4096,
+  "general_max_length": 1024,
+  "splits": {
+    "train": {
+      "examples": 16000,
+      "sha256": "3b3ae218c707bdc3f68ce75a311c6da790052f0c00899e8f6a6aa9fcced8138d",
+      "categories": {
+        "math": 6400,
+        "code": 3200,
+        "general_no_robots": 2240,
+        "general_if": 2880,
+        "general_flan": 1280
+      },
+      "sources": {
+        "ai2-adapt-dev/personahub_math_v5_regen_149960": 4316,
+        "allenai/tulu-3-sft-personas-math-grade": 1441,
+        "ai2-adapt-dev/personahub_code_v2_34999": 1192,
+        "ai2-adapt-dev/no_robots_converted": 2240,
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 2880,
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": 2008,
+        "ai2-adapt-dev/flan_v2_converted": 1280,
+        "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": 643
+      },
+      "hard_proxy": {
+        "math": 3200,
+        "code": 1600
+      },
+      "rendered_tokens": 11201795
+    },
+    "validation": {
+      "examples": 2000,
+      "sha256": "de540eba26cd21af7ded6969461c1619c063d1ccc05972af752ac38f3eafd72d",
+      "categories": {
+        "code": 400,
+        "general_no_robots": 280,
+        "math": 800,
+        "general_if": 360,
+        "general_flan": 160
+      },
+      "sources": {
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": 244,
+        "ai2-adapt-dev/personahub_code_v2_34999": 156,
+        "ai2-adapt-dev/no_robots_converted": 280,
+        "ai2-adapt-dev/personahub_math_v5_regen_149960": 534,
+        "allenai/tulu-3-sft-personas-math-grade": 173,
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 360,
+        "ai2-adapt-dev/flan_v2_converted": 160,
+        "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": 93
+      },
+      "hard_proxy": {
+        "code": 200,
+        "math": 400
+      },
+      "rendered_tokens": 1384521
+    },
+    "test": {
+      "examples": 2000,
+      "sha256": "5b248ce438db64efb228077abe25cfb774bcb5d832408d28f0e9a8c4ef5d4372",
+      "categories": {
+        "general_no_robots": 280,
+        "general_flan": 160,
+        "code": 400,
+        "math": 800,
+        "general_if": 360
+      },
+      "sources": {
+        "ai2-adapt-dev/no_robots_converted": 280,
+        "ai2-adapt-dev/flan_v2_converted": 160,
+        "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": 252,
+        "ai2-adapt-dev/personahub_code_v2_34999": 148,
+        "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": 78,
+        "ai2-adapt-dev/personahub_math_v5_regen_149960": 546,
+        "allenai/tulu-3-sft-personas-math-grade": 176,
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 360
+      },
+      "hard_proxy": {
+        "code": 200,
+        "math": 400
+      },
+      "rendered_tokens": 1395127
+    }
+  },
+  "benchmark_references": {
+    "ifeval": {
+      "dataset": "google/IFEval",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "config": null,
+      "split": "train",
+      "items": 541
+    },
+    "math500": {
+      "dataset": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "config": null,
+      "split": "test",
+      "items": 500
+    },
+    "mbpp": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "test",
+      "items": 257
+    },
+    "mbpp_full_train": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "train",
+      "items": 374
+    },
+    "mbpp_full_validation": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "validation",
+      "items": 90
+    },
+    "mbpp_full_test": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "test",
+      "items": 500
+    },
+    "mbpp_full_prompt": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "prompt",
+      "items": 10
+    },
+    "mbpp_sanitized_train": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "train",
+      "items": 120
+    },
+    "mbpp_sanitized_validation": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "validation",
+      "items": 43
+    },
+    "mbpp_sanitized_prompt": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "prompt",
+      "items": 7
+    }
+  },
+  "rejections": {
+    "general_flan:pair_or_format": 462,
+    "general_no_robots:pair_or_format": 983,
+    "math:pair_or_format": 57973,
+    "code:pair_or_format": 80055,
+    "general_if:pair_or_format": 3015,
+    "general_if:over_length": 120,
+    "general_if:overlap": 2,
+    "general_if:duplicate": 1,
+    "general_no_robots:over_length": 49,
+    "general_no_robots:near_duplicate": 1,
+    "general_flan:over_length": 50,
+    "general_flan:duplicate": 8,
+    "general_flan:near_duplicate": 3,
+    "math:over_length": 3,
+    "math:overlap": 2,
+    "code:overlap": 159,
+    "code:near_duplicate": 16
+  },
+  "observed_sources": {
+    "ai2-adapt-dev/oasst1_converted": 7131,
+    "ai2-adapt-dev/flan_v2_converted": 89982,
+    "ai2-adapt-dev/tulu_hard_coded_repeated_10": 240,
+    "ai2-adapt-dev/no_robots_converted": 9500,
+    "ai2-adapt-dev/tulu_v3.9_wildchat_100k": 100000,
+    "ai2-adapt-dev/personahub_math_v5_regen_149960": 149960,
+    "allenai/tulu-3-sft-personas-math-grade": 49980,
+    "ai2-adapt-dev/tulu_v3.9_open_math_2_gsm8k_50k": 50000,
+    "ai2-adapt-dev/numinamath_tir_math_decontaminated": 64312,
+    "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k": 20000,
+    "ai2-adapt-dev/personahub_code_v2_34999": 34999,
+    "ai2-adapt-dev/evol_codealpaca_heval_decontaminated": 107276,
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 29980,
+    "ai2-adapt-dev/coconot_converted": 10983,
+    "ai2-adapt-dev/tulu_v3.9_wildjailbreak_decontaminated_50k": 50000,
+    "ai2-adapt-dev/tulu_v3.9_synthetic_finalresp_wildguardmixtrain_decontaminated_50k": 50000,
+    "ai2-adapt-dev/tulu_v3.9_sciriff_10k": 10000,
+    "ai2-adapt-dev/tulu_v3.9_table_gpt_5k": 5000,
+    "ai2-adapt-dev/tulu_v3.9_aya_100k": 100000
+  },
+  "screening": "13-word overlap plus benchmark trigram containment; both turns. Not proof of semantic decontamination.",
+  "difficulty": "50% of math/code selected for method keywords plus >=120 response words; heuristic, not verified difficulty."
+}

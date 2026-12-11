@@ -1,5 +1,5 @@
 {
-  "checkpoint_path": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+  "checkpoint_path": "tinker://47efe641-3f9b-50db-bd20-d3203d7e0107:train:0/sampler_weights/tulu-multitask-16k-epoch1",
   "base_model": "Qwen/Qwen3.5-9B-Base",
   "settings": {
     "renderer_name": "role_colon",
@@ -14,16 +14,16 @@
   },
   "ifeval": {
     "metrics": {
-      "google/IFEval/prompt_strict_acc": 0.634011090573013,
-      "google/IFEval/prompt_strict_stderr": 0.02072934168450657,
-      "google/IFEval/prompt_loose_acc": 0.66728280961183,
-      "google/IFEval/prompt_loose_stderr": 0.020276626829210515,
-      "google/IFEval/inst_strict_acc": 0.7314148681055156,
-      "google/IFEval/inst_strict_stderr": 0.015436596003326529,
-      "google/IFEval/inst_loose_acc": 0.7541966426858513,
-      "google/IFEval/inst_loose_stderr": 0.015387269314454955,
-      "google/IFEval/final_acc": 0.6967263527440524,
-      "google/IFEval/final_stderr": 0.019222047702770306
+      "google/IFEval/prompt_strict_acc": 0.6894639556377079,
+      "google/IFEval/prompt_strict_stderr": 0.019912001290591178,
+      "google/IFEval/prompt_loose_acc": 0.7190388170055453,
+      "google/IFEval/prompt_loose_stderr": 0.019342047683776974,
+      "google/IFEval/inst_strict_acc": 0.7781774580335732,
+      "google/IFEval/inst_strict_stderr": 0.014560840917250175,
+      "google/IFEval/inst_loose_acc": 0.8009592326139089,
+      "google/IFEval/inst_loose_stderr": 0.014085617976843835,
+      "google/IFEval/final_acc": 0.7469098658226838,
+      "google/IFEval/final_stderr": 0.01831720064480267
     },
     "samples": [
       {
@@ -36,11 +36,11 @@
       },
       {
         "id": 16,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 19,
@@ -76,11 +76,11 @@
       },
       {
         "id": 102,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 122,
@@ -92,6 +92,14 @@
       },
       {
         "id": 127,
+        "prompt_strict": false,
+        "prompt_loose": false,
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
+      },
+      {
+        "id": 136,
         "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 2,
@@ -99,20 +107,12 @@
         "inst_loose": 2
       },
       {
-        "id": 136,
-        "prompt_strict": false,
-        "prompt_loose": true,
-        "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 2
-      },
-      {
         "id": 142,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 143,
@@ -127,8 +127,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 163,
@@ -173,10 +173,10 @@
       {
         "id": 181,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 1,
         "inst_strict": 0,
-        "inst_loose": 0
+        "inst_loose": 1
       },
       {
         "id": 201,
@@ -236,11 +236,11 @@
       },
       {
         "id": 247,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 251,
@@ -340,11 +340,11 @@
       },
       {
         "id": 331,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 332,
@@ -413,25 +413,25 @@
       {
         "id": 374,
         "prompt_strict": false,
-        "prompt_loose": true,
+        "prompt_loose": false,
         "num_instructions": 2,
         "inst_strict": 1,
-        "inst_loose": 2
+        "inst_loose": 1
       },
       {
         "id": 1000,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 1001,
-        "prompt_strict": false,
+        "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
+        "inst_strict": 1,
         "inst_loose": 1
       },
       {
@@ -468,11 +468,11 @@
       },
       {
         "id": 1040,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 1051,
@@ -487,8 +487,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1072,
@@ -567,7 +567,7 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 1,
+        "inst_strict": 0,
         "inst_loose": 0
       },
       {
@@ -612,11 +612,11 @@
       },
       {
         "id": 1132,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1137,
@@ -679,8 +679,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 1180,
@@ -724,11 +724,11 @@
       },
       {
         "id": 1219,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 1220,
@@ -780,11 +780,11 @@
       },
       {
         "id": 1248,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1251,
@@ -796,11 +796,11 @@
       },
       {
         "id": 1258,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1259,
@@ -836,11 +836,11 @@
       },
       {
         "id": 1281,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1286,
@@ -876,19 +876,19 @@
       },
       {
         "id": 1307,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1314,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1322,
@@ -900,11 +900,11 @@
       },
       {
         "id": 1325,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1332,
@@ -932,11 +932,11 @@
       },
       {
         "id": 1361,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1367,
@@ -972,18 +972,18 @@
       },
       {
         "id": 1379,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 3,
-        "inst_loose": 3
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1381,
-        "prompt_strict": true,
+        "prompt_strict": false,
         "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 1,
+        "inst_strict": 0,
         "inst_loose": 1
       },
       {
@@ -1052,11 +1052,11 @@
       },
       {
         "id": 1476,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1477,
@@ -1092,11 +1092,11 @@
       },
       {
         "id": 1508,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1512,
@@ -1140,19 +1140,19 @@
       },
       {
         "id": 1537,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1546,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1548,
@@ -1172,27 +1172,27 @@
       },
       {
         "id": 1561,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1566,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 1571,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 3,
-        "inst_loose": 3
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1580,
@@ -1204,11 +1204,11 @@
       },
       {
         "id": 1582,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 3,
-        "inst_loose": 3
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1591,
@@ -1239,8 +1239,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1609,
@@ -1252,11 +1252,11 @@
       },
       {
         "id": 1619,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1620,
@@ -1269,10 +1269,10 @@
       {
         "id": 1627,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 3,
         "inst_strict": 2,
-        "inst_loose": 2
+        "inst_loose": 3
       },
       {
         "id": 1629,
@@ -1295,16 +1295,16 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1644,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1645,
@@ -1325,10 +1325,10 @@
       {
         "id": 1653,
         "prompt_strict": false,
-        "prompt_loose": true,
+        "prompt_loose": false,
         "num_instructions": 2,
         "inst_strict": 1,
-        "inst_loose": 2
+        "inst_loose": 1
       },
       {
         "id": 1656,
@@ -1407,8 +1407,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1730,
@@ -1476,10 +1476,10 @@
       },
       {
         "id": 1779,
-        "prompt_strict": false,
+        "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
+        "inst_strict": 2,
         "inst_loose": 2
       },
       {
@@ -1527,8 +1527,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1825,
@@ -1607,8 +1607,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1886,
@@ -1620,19 +1620,19 @@
       },
       {
         "id": 1893,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1897,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1902,
@@ -1655,16 +1655,16 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1922,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 1927,
@@ -1735,8 +1735,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1967,
@@ -1748,11 +1748,11 @@
       },
       {
         "id": 1980,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 1996,
@@ -1812,11 +1812,11 @@
       },
       {
         "id": 2035,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2041,
@@ -1844,11 +1844,11 @@
       },
       {
         "id": 2070,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2071,
@@ -1924,19 +1924,19 @@
       },
       {
         "id": 2142,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2143,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2162,
@@ -1948,11 +1948,11 @@
       },
       {
         "id": 2164,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2169,
@@ -1964,11 +1964,11 @@
       },
       {
         "id": 2180,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2192,
@@ -2012,11 +2012,11 @@
       },
       {
         "id": 2216,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2225,
@@ -2039,8 +2039,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2239,
@@ -2068,11 +2068,11 @@
       },
       {
         "id": 2246,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2247,
@@ -2084,11 +2084,11 @@
       },
       {
         "id": 2250,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2253,
@@ -2140,11 +2140,11 @@
       },
       {
         "id": 2284,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2292,
@@ -2172,11 +2172,11 @@
       },
       {
         "id": 2304,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2305,
@@ -2228,11 +2228,11 @@
       },
       {
         "id": 2328,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2337,
@@ -2276,11 +2276,11 @@
       },
       {
         "id": 2359,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2362,
@@ -2335,7 +2335,7 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 1,
+        "inst_strict": 0,
         "inst_loose": 1
       },
       {
@@ -2404,11 +2404,11 @@
       },
       {
         "id": 2422,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2432,
@@ -2420,19 +2420,19 @@
       },
       {
         "id": 2436,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2439,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 3,
-        "inst_loose": 3
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2441,
@@ -2484,11 +2484,11 @@
       },
       {
         "id": 2467,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2471,
@@ -2524,11 +2524,11 @@
       },
       {
         "id": 2497,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2505,
@@ -2604,19 +2604,19 @@
       },
       {
         "id": 2571,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2577,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2583,
@@ -2668,19 +2668,19 @@
       },
       {
         "id": 2602,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2605,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2616,
@@ -2716,11 +2716,11 @@
       },
       {
         "id": 2637,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2649,
@@ -2733,10 +2733,10 @@
       {
         "id": 2653,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 2
       },
       {
         "id": 2662,
@@ -2764,11 +2764,11 @@
       },
       {
         "id": 2677,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2683,
@@ -2796,10 +2796,10 @@
       },
       {
         "id": 2704,
-        "prompt_strict": false,
+        "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
+        "inst_strict": 3,
         "inst_loose": 3
       },
       {
@@ -2852,35 +2852,35 @@
       },
       {
         "id": 2749,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
-      },
-      {
-        "id": 2751,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
-      },
-      {
-        "id": 2752,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
-      },
-      {
-        "id": 2759,
         "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 1,
         "inst_strict": 1,
         "inst_loose": 1
+      },
+      {
+        "id": 2751,
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
+      },
+      {
+        "id": 2752,
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
+      },
+      {
+        "id": 2759,
+        "prompt_strict": false,
+        "prompt_loose": false,
+        "num_instructions": 1,
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2765,
@@ -2972,19 +2972,19 @@
       },
       {
         "id": 2817,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2820,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2825,
@@ -3012,11 +3012,11 @@
       },
       {
         "id": 2832,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 2844,
@@ -3036,11 +3036,11 @@
       },
       {
         "id": 2853,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2857,
@@ -3052,10 +3052,10 @@
       },
       {
         "id": 2859,
-        "prompt_strict": false,
+        "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
+        "inst_strict": 1,
         "inst_loose": 1
       },
       {
@@ -3068,11 +3068,11 @@
       },
       {
         "id": 2871,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2880,
@@ -3116,19 +3116,19 @@
       },
       {
         "id": 2908,
-        "prompt_strict": false,
-        "prompt_loose": true,
-        "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 2
-      },
-      {
-        "id": 2909,
         "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 2,
         "inst_strict": 2,
         "inst_loose": 2
+      },
+      {
+        "id": 2909,
+        "prompt_strict": false,
+        "prompt_loose": false,
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2912,
@@ -3140,11 +3140,11 @@
       },
       {
         "id": 2918,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2921,
@@ -3180,11 +3180,11 @@
       },
       {
         "id": 2943,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 3,
-        "inst_loose": 3
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2957,
@@ -3244,11 +3244,11 @@
       },
       {
         "id": 3035,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3041,
@@ -3276,11 +3276,11 @@
       },
       {
         "id": 3063,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3069,
@@ -3324,11 +3324,11 @@
       },
       {
         "id": 3084,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3089,
@@ -3340,11 +3340,11 @@
       },
       {
         "id": 3091,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3098,
@@ -3356,11 +3356,11 @@
       },
       {
         "id": 3109,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3112,
@@ -3439,8 +3439,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3191,
@@ -3460,11 +3460,11 @@
       },
       {
         "id": 3198,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3203,
@@ -3516,11 +3516,11 @@
       },
       {
         "id": 3243,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3245,
@@ -3540,11 +3540,11 @@
       },
       {
         "id": 3263,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3272,
@@ -3564,11 +3564,11 @@
       },
       {
         "id": 3280,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3281,
@@ -3604,19 +3604,19 @@
       },
       {
         "id": 3311,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3315,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3323,
@@ -3628,10 +3628,10 @@
       },
       {
         "id": 3324,
-        "prompt_strict": false,
+        "prompt_strict": true,
         "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
+        "inst_strict": 2,
         "inst_loose": 2
       },
       {
@@ -3644,19 +3644,19 @@
       },
       {
         "id": 3327,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3329,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3335,
@@ -3676,19 +3676,19 @@
       },
       {
         "id": 3350,
-        "prompt_strict": true,
-        "prompt_loose": true,
-        "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 2
-      },
-      {
-        "id": 3351,
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
         "inst_strict": 1,
         "inst_loose": 1
+      },
+      {
+        "id": 3351,
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3362,
@@ -3709,10 +3709,10 @@
       {
         "id": 3369,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 2,
         "inst_strict": 1,
-        "inst_loose": 1
+        "inst_loose": 2
       },
       {
         "id": 3371,
@@ -3780,11 +3780,11 @@
       },
       {
         "id": 3415,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 3,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3424,
@@ -3815,8 +3815,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3434,
@@ -3860,11 +3860,11 @@
       },
       {
         "id": 3455,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3456,
@@ -3916,11 +3916,11 @@
       },
       {
         "id": 3505,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3506,
@@ -3949,10 +3949,10 @@
       {
         "id": 3534,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 3,
         "inst_strict": 2,
-        "inst_loose": 2
+        "inst_loose": 3
       },
       {
         "id": 3536,
@@ -3967,8 +3967,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3540,
@@ -4069,10 +4069,10 @@
       {
         "id": 3617,
         "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_loose": true,
         "num_instructions": 1,
         "inst_strict": 0,
-        "inst_loose": 0
+        "inst_loose": 1
       },
       {
         "id": 3619,
@@ -4092,11 +4092,11 @@
       },
       {
         "id": 3624,
-        "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_strict": false,
+        "prompt_loose": false,
         "num_instructions": 1,
-        "inst_strict": 1,
-        "inst_loose": 1
+        "inst_strict": 0,
+        "inst_loose": 0
       },
       {
         "id": 3629,
@@ -4124,11 +4124,11 @@
       },
       {
         "id": 3644,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3653,
@@ -4159,8 +4159,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 2,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3682,
@@ -4196,11 +4196,11 @@
       },
       {
         "id": 3703,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3709,
@@ -4223,8 +4223,8 @@
         "prompt_strict": false,
         "prompt_loose": false,
         "num_instructions": 3,
-        "inst_strict": 2,
-        "inst_loose": 2
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3719,
@@ -4260,11 +4260,11 @@
       },
       {
         "id": 3743,
-        "prompt_strict": false,
-        "prompt_loose": false,
+        "prompt_strict": true,
+        "prompt_loose": true,
         "num_instructions": 1,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3744,
@@ -4358,8 +4358,8 @@
   },
   "math500": {
     "metrics": {
-      "math500/accuracy": 0.636,
-      "math500/stderr": 0.021539170637317653
+      "math500/accuracy": 0.78,
+      "math500/stderr": 0.01854421137582028
     },
     "samples": [
       {
@@ -4368,7 +4368,7 @@
       },
       {
         "id": "math_023902bd",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_027d8061",
@@ -4396,7 +4396,7 @@
       },
       {
         "id": "math_07310b54",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_0734d253",
@@ -4424,15 +4424,15 @@
       },
       {
         "id": "math_0b4ea1e7",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_0cd3b758",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_0e7cb690",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_0ed0c936",
@@ -4444,7 +4444,7 @@
       },
       {
         "id": "math_0f789c1f",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_0fdb870e",
@@ -4456,11 +4456,11 @@
       },
       {
         "id": "math_11b3b101",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_11e6a957",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_11e9a1ba",
@@ -4476,7 +4476,7 @@
       },
       {
         "id": "math_129dd488",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_13560ab9",
@@ -4492,15 +4492,15 @@
       },
       {
         "id": "math_152ae8e8",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_15a3ec97",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_15e70720",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_17210adf",
@@ -4532,11 +4532,11 @@
       },
       {
         "id": "math_1bb3298f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_1bbccbd2",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_1c3d9d93",
@@ -4576,7 +4576,7 @@
       },
       {
         "id": "math_23079a25",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_2378497f",
@@ -4584,11 +4584,11 @@
       },
       {
         "id": "math_23844847",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_23cfdf25",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_240ca4d8",
@@ -4596,7 +4596,7 @@
       },
       {
         "id": "math_2426e280",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_24952be5",
@@ -4608,7 +4608,7 @@
       },
       {
         "id": "math_25a9bc12",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_25f606a1",
@@ -4648,15 +4648,15 @@
       },
       {
         "id": "math_2ab6b817",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_2b3c488f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_2bb09b99",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_2bd6f928",
@@ -4664,7 +4664,7 @@
       },
       {
         "id": "math_2cbb5151",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_2ce46331",
@@ -4704,7 +4704,7 @@
       },
       {
         "id": "math_34115c3f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_3447bc00",
@@ -4712,7 +4712,7 @@
       },
       {
         "id": "math_35364df7",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_35ec1d7b",
@@ -4744,7 +4744,7 @@
       },
       {
         "id": "math_38d763f6",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_390c3a01",
@@ -4760,7 +4760,7 @@
       },
       {
         "id": "math_39c9185d",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_3a39ed4a",
@@ -4780,7 +4780,7 @@
       },
       {
         "id": "math_3b21e715",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_3b8ec9e0",
@@ -4808,7 +4808,7 @@
       },
       {
         "id": "math_3f0c6e0c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_3f967fbe",
@@ -4832,7 +4832,7 @@
       },
       {
         "id": "math_4085c1eb",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_409f8858",
@@ -4852,7 +4852,7 @@
       },
       {
         "id": "math_43a9d185",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_43f47031",
@@ -4860,7 +4860,7 @@
       },
       {
         "id": "math_44fb0c1c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_452dc872",
@@ -4872,11 +4872,11 @@
       },
       {
         "id": "math_45ed500c",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_464f6898",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_47b01624",
@@ -4968,7 +4968,7 @@
       },
       {
         "id": "math_548caf2b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_54f3a4b2",
@@ -4980,7 +4980,7 @@
       },
       {
         "id": "math_555caaf5",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_56e26e67",
@@ -4996,15 +4996,15 @@
       },
       {
         "id": "math_587c37e4",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_598cca5b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_5a155369",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_5a34024d",
@@ -5020,7 +5020,7 @@
       },
       {
         "id": "math_5bacfa8c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_5be48d75",
@@ -5028,7 +5028,7 @@
       },
       {
         "id": "math_5d4902ec",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_5db3c51e",
@@ -5068,11 +5068,11 @@
       },
       {
         "id": "math_61f50e3d",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_62275531",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_627fc1ba",
@@ -5080,7 +5080,7 @@
       },
       {
         "id": "math_62859aeb",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_63ae400e",
@@ -5108,11 +5108,11 @@
       },
       {
         "id": "math_65b47d19",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_660b0932",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_668162f1",
@@ -5136,7 +5136,7 @@
       },
       {
         "id": "math_67d6eb88",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_6885282d",
@@ -5152,7 +5152,7 @@
       },
       {
         "id": "math_6af9182b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_6b1b63ff",
@@ -5168,7 +5168,7 @@
       },
       {
         "id": "math_6c78d89b",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_6ddce785",
@@ -5180,7 +5180,7 @@
       },
       {
         "id": "math_6f5d00d6",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_6f88c8c4",
@@ -5200,7 +5200,7 @@
       },
       {
         "id": "math_729aab2d",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_72a21fce",
@@ -5224,11 +5224,11 @@
       },
       {
         "id": "math_75abc690",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_75e027f9",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_75f78286",
@@ -5256,15 +5256,15 @@
       },
       {
         "id": "math_78e3c175",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_7acc030c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7ad395c5",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7afa45ab",
@@ -5272,11 +5272,11 @@
       },
       {
         "id": "math_7b0f3b51",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7b4fb29f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7be0b9c6",
@@ -5288,7 +5288,7 @@
       },
       {
         "id": "math_7d063370",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7dbbd02d",
@@ -5304,7 +5304,7 @@
       },
       {
         "id": "math_7eb01312",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_7f9e23c9",
@@ -5324,7 +5324,7 @@
       },
       {
         "id": "math_814d16a0",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_81f4f6da",
@@ -5336,11 +5336,11 @@
       },
       {
         "id": "math_8236aaa4",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_82ab404f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_82adbbe7",
@@ -5356,7 +5356,7 @@
       },
       {
         "id": "math_845d624e",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_84e6f7fa",
@@ -5380,11 +5380,11 @@
       },
       {
         "id": "math_86ddc3d0",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_873b5ba3",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_877944fa",
@@ -5416,7 +5416,7 @@
       },
       {
         "id": "math_895adc35",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_89ab90f1",
@@ -5452,11 +5452,11 @@
       },
       {
         "id": "math_8eef5288",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_8f10146b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_8fba220b",
@@ -5468,7 +5468,7 @@
       },
       {
         "id": "math_9055d1e9",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_92c7504a",
@@ -5476,7 +5476,7 @@
       },
       {
         "id": "math_92f3a353",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_93bacf2d",
@@ -5492,7 +5492,7 @@
       },
       {
         "id": "math_95b47adc",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_96016437",
@@ -5524,7 +5524,7 @@
       },
       {
         "id": "math_99b25b6b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_99c62e67",
@@ -5532,7 +5532,7 @@
       },
       {
         "id": "math_99f94cd0",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_9a549464",
@@ -5544,7 +5544,7 @@
       },
       {
         "id": "math_9c19e671",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_9c2a8a8c",
@@ -5556,7 +5556,7 @@
       },
       {
         "id": "math_9ceda233",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_9d852676",
@@ -5592,7 +5592,7 @@
       },
       {
         "id": "math_a2f7bec0",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_a31e71a6",
@@ -5600,7 +5600,7 @@
       },
       {
         "id": "math_a332c76b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_a33fc5f4",
@@ -5624,7 +5624,7 @@
       },
       {
         "id": "math_a585adcc",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_a5faa9e5",
@@ -5632,7 +5632,7 @@
       },
       {
         "id": "math_a6218ea2",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_a6788c30",
@@ -5648,7 +5648,7 @@
       },
       {
         "id": "math_a79cadf3",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_a8c223a1",
@@ -5680,7 +5680,7 @@
       },
       {
         "id": "math_ac0e3789",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_ad0c55dc",
@@ -5700,7 +5700,7 @@
       },
       {
         "id": "math_aea5556d",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_af59f7e2",
@@ -5720,11 +5720,11 @@
       },
       {
         "id": "math_b2db12b1",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_b3a1a15f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_b3ac660a",
@@ -5740,7 +5740,7 @@
       },
       {
         "id": "math_b45bd200",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_b7f23143",
@@ -5752,7 +5752,7 @@
       },
       {
         "id": "math_b8d8e1ef",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_b9d67ef5",
@@ -5764,7 +5764,7 @@
       },
       {
         "id": "math_ba3bcd56",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_baa6122d",
@@ -5776,7 +5776,7 @@
       },
       {
         "id": "math_bb1c005f",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_bbfa98b4",
@@ -5812,7 +5812,7 @@
       },
       {
         "id": "math_c183974b",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_c1845e7d",
@@ -5840,7 +5840,7 @@
       },
       {
         "id": "math_c503000c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_c57b9f68",
@@ -5872,11 +5872,11 @@
       },
       {
         "id": "math_c8d180e8",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_c9945122",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_c9a3fe90",
@@ -5956,7 +5956,7 @@
       },
       {
         "id": "math_d6fa4f7c",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_d752e2e3",
@@ -5968,7 +5968,7 @@
       },
       {
         "id": "math_d871c684",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_d90424d8",
@@ -6040,7 +6040,7 @@
       },
       {
         "id": "math_df146136",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_df488277",
@@ -6056,11 +6056,11 @@
       },
       {
         "id": "math_e0a74423",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e0d9f4b1",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e0ee33c8",
@@ -6088,11 +6088,11 @@
       },
       {
         "id": "math_e45e9b10",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e4690c39",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e4690c90",
@@ -6100,11 +6100,11 @@
       },
       {
         "id": "math_e54f9ee1",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e5ac5620",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_e74ba0fa",
@@ -6144,7 +6144,7 @@
       },
       {
         "id": "math_ea31a6ca",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_ea332f2c",
@@ -6184,11 +6184,11 @@
       },
       {
         "id": "math_ee27b543",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_ee443bc9",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_ee8eb9c1",
@@ -6212,7 +6212,7 @@
       },
       {
         "id": "math_f08fb3bb",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f093fce4",
@@ -6228,11 +6228,11 @@
       },
       {
         "id": "math_f144cd5e",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f158b2bb",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f16ba217",
@@ -6256,7 +6256,7 @@
       },
       {
         "id": "math_f30e88a0",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f378f07d",
@@ -6272,7 +6272,7 @@
       },
       {
         "id": "math_f57d1ab7",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f5dafb4d",
@@ -6280,11 +6280,11 @@
       },
       {
         "id": "math_f645536a",
-        "correct": true
+        "correct": false
       },
       {
         "id": "math_f6edb398",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f7741471",
@@ -6292,7 +6292,7 @@
       },
       {
         "id": "math_f8913fbd",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f8a2ffc1",
@@ -6300,7 +6300,7 @@
       },
       {
         "id": "math_f8b3d5f2",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_f8d21f23",
@@ -6320,7 +6320,7 @@
       },
       {
         "id": "math_fa6589e1",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_faf5031d",
@@ -6328,7 +6328,7 @@
       },
       {
         "id": "math_fb9447b2",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_fc8ebbb3",
@@ -6344,11 +6344,11 @@
       },
       {
         "id": "math_fde40de4",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_fdf4300d",
-        "correct": false
+        "correct": true
       },
       {
         "id": "math_fe74163c",
@@ -6366,8 +6366,8 @@
   },
   "mbpp": {
     "metrics": {
-      "mbpp/accuracy": 0.7587548638132295,
-      "mbpp/stderr": 0.02673991635681607
+      "mbpp/accuracy": 0.7509727626459144,
+      "mbpp/stderr": 0.0270281011467895
     },
     "samples": [
       {
@@ -6464,7 +6464,7 @@
       },
       {
         "id": 72,
-        "correct": false
+        "correct": true
       },
       {
         "id": 74,
@@ -6496,7 +6496,7 @@
       },
       {
         "id": 84,
-        "correct": true
+        "correct": false
       },
       {
         "id": 85,
@@ -6584,7 +6584,7 @@
       },
       {
         "id": 106,
-        "correct": false
+        "correct": true
       },
       {
         "id": 108,
@@ -6620,11 +6620,11 @@
       },
       {
         "id": 119,
-        "correct": true
+        "correct": false
       },
       {
         "id": 120,
-        "correct": true
+        "correct": false
       },
       {
         "id": 123,
@@ -6636,7 +6636,7 @@
       },
       {
         "id": 125,
-        "correct": true
+        "correct": false
       },
       {
         "id": 126,
@@ -6656,7 +6656,7 @@
       },
       {
         "id": 130,
-        "correct": false
+        "correct": true
       },
       {
         "id": 131,
@@ -6676,7 +6676,7 @@
       },
       {
         "id": 137,
-        "correct": false
+        "correct": true
       },
       {
         "id": 138,
@@ -6692,7 +6692,7 @@
       },
       {
         "id": 141,
-        "correct": true
+        "correct": false
       },
       {
         "id": 142,
@@ -6724,7 +6724,7 @@
       },
       {
         "id": 164,
-        "correct": true
+        "correct": false
       },
       {
         "id": 165,
@@ -6768,7 +6768,7 @@
       },
       {
         "id": 226,
-        "correct": false
+        "correct": true
       },
       {
         "id": 227,
@@ -6776,7 +6776,7 @@
       },
       {
         "id": 228,
-        "correct": true
+        "correct": false
       },
       {
         "id": 229,
@@ -6868,7 +6868,7 @@
       },
       {
         "id": 256,
-        "correct": true
+        "correct": false
       },
       {
         "id": 257,
@@ -6988,7 +6988,7 @@
       },
       {
         "id": 291,
-        "correct": false
+        "correct": true
       },
       {
         "id": 292,
@@ -7004,7 +7004,7 @@
       },
       {
         "id": 295,
-        "correct": true
+        "correct": false
       },
       {
         "id": 296,
@@ -7016,11 +7016,11 @@
       },
       {
         "id": 299,
-        "correct": false
+        "correct": true
       },
       {
         "id": 300,
-        "correct": true
+        "correct": false
       },
       {
         "id": 301,
@@ -7040,7 +7040,7 @@
       },
       {
         "id": 307,
-        "correct": false
+        "correct": true
       },
       {
         "id": 308,
@@ -7080,7 +7080,7 @@
       },
       {
         "id": 392,
-        "correct": false
+        "correct": true
       },
       {
         "id": 393,
@@ -7132,11 +7132,11 @@
       },
       {
         "id": 407,
-        "correct": true
+        "correct": false
       },
       {
         "id": 408,
-        "correct": false
+        "correct": true
       },
       {
         "id": 409,
@@ -7148,7 +7148,7 @@
       },
       {
         "id": 411,
-        "correct": false
+        "correct": true
       },
       {
         "id": 412,
@@ -7204,7 +7204,7 @@
       },
       {
         "id": 427,
-        "correct": false
+        "correct": true
       },
       {
         "id": 428,
@@ -7288,7 +7288,7 @@
       },
       {
         "id": 448,
-        "correct": true
+        "correct": false
       },
       {
         "id": 450,
@@ -7300,7 +7300,7 @@
       },
       {
         "id": 452,
-        "correct": true
+        "correct": false
       },
       {
         "id": 453,
@@ -7344,7 +7344,7 @@
       },
       {
         "id": 463,
-        "correct": true
+        "correct": false
       },
       {
         "id": 464,
