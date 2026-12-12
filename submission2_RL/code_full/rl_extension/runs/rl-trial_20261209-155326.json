@@ -1,0 +1,145 @@
+{
+  "kind": "reinforcement learning after SFT (the CPS 575 extension)",
+  "checkpoint_path": "tinker://72703929-d902-5a37-a076-f63b58432ef1:train:0/sampler_weights/rl-trial",
+  "training_state_path": "tinker://72703929-d902-5a37-a076-f63b58432ef1:train:0/weights/rl-trial",
+  "started_from": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "training": {
+    "steps_planned": 2,
+    "steps_done": 2,
+    "problems_per_step": 16,
+    "group_size": 8,
+    "max_tokens": 512,
+    "learning_rate": 4e-05,
+    "format_penalty": 0.1,
+    "loss_fn": "importance_sampling",
+    "sampling_temperature": 1.0,
+    "seed": 575
+  },
+  "published": false,
+  "checkpoint_name": "rl-trial",
+  "expires_after_days": 7.0,
+  "data": {
+    "dataset": "openai/gsm8k",
+    "file": "main/train-00000-of-00001.parquet",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "split": "train",
+    "problems_read": 7473,
+    "dropped_shares_text_with_a_benchmark": 0,
+    "held_out_problems": 20,
+    "training_problems": 7453,
+    "prompt_wordings": [
+      "Here is a word problem. Work it out one step at a time, and finish with a last line of the form \"ANSWER: <number>\", where <number> is the final answer as a plain number without units.\n\n{question}",
+      "{question}\n\nShow your reasoning. Then give the final answer on the last line, written as \"ANSWER: <number>\": a plain number, without units. Write nothing after that line.",
+      "Work through this problem and explain each step briefly.\n\n{question}\n\nEnd your reply with the line \"ANSWER: <number>\", giving only the number.",
+      "Question: {question}\n\nThink it through carefully. When you are done, put the final answer alone on the last line, in the form \"ANSWER: <number>\"."
+    ]
+  },
+  "tokens": {
+    "prompts": 29792,
+    "sampled": 34875,
+    "trained_on": 40164
+  },
+  "estimated_cost_dollars": 0.1,
+  "started": "2026-12-09 15:52:46",
+  "minutes": 0.6,
+  "stopped_early": null,
+  "held_out": [
+    {
+      "step": 0,
+      "accuracy": 1.0,
+      "answer_line_share": 1.0,
+      "ended_share": 1.0,
+      "prompt_tokens": 2112,
+      "sampled_tokens": 2073,
+      "examples": [
+        {
+          "id": "gsm8k-train-2037",
+          "gold": "71",
+          "right": true,
+          "extracted_answer": "71",
+          "response": "Rhonda runs 200 meters in 24 seconds.\nSally runs 200 meters in 24 + 2 = 26 seconds.\nDiane runs 200 meters in 24 - 3 = 21 seconds.\nThe three of them run the 600-meter relay race in 24 + 26 + 21 = 71 seconds.\nANSWER: 71"
+        },
+        {
+          "id": "gsm8k-train-2069",
+          "gold": "62",
+          "right": true,
+          "extracted_answer": "62",
+          "response": "Page has 80 pairs of shoes in her closet. She decides to donate 30% of her collection, which is 0.30 * 80 = 24 pairs. After donating, she has 80 - 24 = 56 pairs left. She then buys 6 more pairs, so she now has 56 + 6 = 62 pairs of shoes.\n\nANSWER: 62"
+        },
+        {
+          "id": "gsm8k-train-1497",
+          "gold": "2",
+          "right": true,
+          "extracted_answer": "2",
+          "response": "Henry had 33 games, and he gave five of them to Neil. So Henry has 33 - 5 = 28 games now.\nHenry has 4 times more games than Neil. So Neil has 28 / 4 = 7 games now.\nNeil had 7 - 5 = 2 games at first.\n\nANSWER: 2"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "accuracy": 0.9,
+      "answer_line_share": 1.0,
+      "ended_share": 1.0,
+      "prompt_tokens": 2112,
+      "sampled_tokens": 2420,
+      "examples": [
+        {
+          "id": "gsm8k-train-2037",
+          "gold": "71",
+          "right": true,
+          "extracted_answer": "71",
+          "response": "Rhonda runs 200 meters in 24 seconds.\nSally runs 200 meters in 24 + 2 = 26 seconds.\nDiane runs 200 meters in 24 - 3 = 21 seconds.\nThe three of them run the 600-meter relay race in 24 + 26 + 21 = 71 seconds.\nANSWER: 71"
+        },
+        {
+          "id": "gsm8k-train-2069",
+          "gold": "62",
+          "right": true,
+          "extracted_answer": "62",
+          "response": "Page has 80 pairs of shoes in her closet. She decides to donate 30% of her collection, which is 0.30 * 80 = 24 pairs. After donating, she has 80 - 24 = 56 pairs left. She then buys 6 more pairs, so she now has 56 + 6 = 62 pairs of shoes.\n\nANSWER: 62"
+        },
+        {
+          "id": "gsm8k-train-1497",
+          "gold": "2",
+          "right": false,
+          "extracted_answer": "7",
+          "response": "Henry had 33 games and gave 5 to Neil, so he now has 33 - 5 = 28 games.\nHenry now has 4 times more games than Neil, so Neil has 28 / 4 = 7 games.\nNeil had 7 games at first.\n\nANSWER: 7"
+        }
+      ]
+    }
+  ],
+  "intermediate_checkpoints": [],
+  "steps": [
+    {
+      "step": 1,
+      "problems": 16,
+      "answers": 128,
+      "mean_reward": 0.6460937499999999,
+      "accuracy": 0.6484375,
+      "answer_line_share": 0.9765625,
+      "ended_share": 1.0,
+      "problems_with_signal": 14,
+      "answers_trained_on": 112,
+      "prompt_tokens": 11832,
+      "sampled_tokens": 14056,
+      "trained_tokens": 22294,
+      "seconds": 16.6
+    },
+    {
+      "step": 2,
+      "problems": 16,
+      "answers": 128,
+      "mean_reward": 0.3890625,
+      "accuracy": 0.390625,
+      "answer_line_share": 0.984375,
+      "ended_share": 1.0,
+      "problems_with_signal": 10,
+      "answers_trained_on": 80,
+      "prompt_tokens": 13736,
+      "sampled_tokens": 16326,
+      "trained_tokens": 17870,
+      "seconds": 11.7
+    }
+  ]
+}

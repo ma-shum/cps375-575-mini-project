@@ -1,0 +1,11 @@
+{
+  "path": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+  "model": "Qwen/Qwen3.5-9B-Base",
+  "examples": 8000,
+  "epochs": 1,
+  "rank": 32,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "renderer": "role_colon",
+  "train_sha256": "e41202765326218738693831b489c88d23a4d082a95b2335cb665762c358b7aa"
+}

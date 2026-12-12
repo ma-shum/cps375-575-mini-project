@@ -1,0 +1,473 @@
+{
+  "written_on": "2026-12-06",
+  "script": "data_preparation/prepare_opencodeinstruct.py",
+  "dataset": "nvidia/OpenCodeInstruct",
+  "split": "train",
+  "files_scanned": 50,
+  "rows_scanned": 5000000,
+  "recipe": {
+    "name": "strict",
+    "description": "all twelve rules, one row per problem, at most 3 rows per function name, equal thirds by length",
+    "n_rules": 12,
+    "one_row_per_problem": true,
+    "max_rows_per_name": 3,
+    "equal_length_groups": true
+  },
+  "draw": 1,
+  "settings": {
+    "SEED": 575,
+    "BASE_MODEL": "Qwen/Qwen3.5-9B-Base",
+    "RENDERER_NAME": "role_colon",
+    "MIN_JUDGE_REQUIREMENT": 5,
+    "MIN_JUDGE_LOGIC": 5,
+    "MIN_JUDGE_EDGE": 4,
+    "MAX_CODE_LINES": 40,
+    "MAX_PROBLEM_CHARS": 1500,
+    "MAX_ROWS_PER_NAME": 3,
+    "HELD_OUT_SHARE": 0.02,
+    "MOST_LINES_SHORT": 12,
+    "MOST_LINES_MEDIUM": 20,
+    "SUBSET_SIZES": [
+      200,
+      2000,
+      8000
+    ],
+    "HELD_OUT_SIZE": 500,
+    "SPARE_CANDIDATES": 0.25,
+    "SHARE_WITH_TESTS": 0.5,
+    "TESTS_SHOWN": 3,
+    "TESTS_SENTENCE": "Your code will be checked with tests like these:",
+    "MAX_TOKENS": 1024,
+    "MBPP_DATASET": "google-research-datasets/mbpp",
+    "MIN_SHARED_TESTS": 2,
+    "LARGEST_SMALL_NUMBER": 9,
+    "MIN_TEXT_SIMILARITY": null,
+    "TRAIN_PRICE_PER_MILLION_TOKENS": 1.463
+  },
+  "steps": [
+    {
+      "step": "all rows",
+      "rows_left": 5000000
+    },
+    {
+      "step": "1. all ten unit tests pass",
+      "rows_left": 1641305
+    },
+    {
+      "step": "2. judge: requirements at least 5, logic at least 5",
+      "rows_left": 1321086
+    },
+    {
+      "step": "3. judge: edge cases at least 4",
+      "rows_left": 1054671
+    },
+    {
+      "step": "4. one valid python block, nothing outside it",
+      "rows_left": 1054671
+    },
+    {
+      "step": "5. definitions only",
+      "rows_left": 632865
+    },
+    {
+      "step": "6. standard library only",
+      "rows_left": 632551
+    },
+    {
+      "step": "7. the tests call a name the answer defines",
+      "rows_left": 632094
+    },
+    {
+      "step": "8. functions only, no class",
+      "rows_left": 530638
+    },
+    {
+      "step": "9. at most 40 code lines, 1,500 problem characters",
+      "rows_left": 511720
+    },
+    {
+      "step": "10. every test is a plain assert",
+      "rows_left": 502640
+    },
+    {
+      "step": "11. no line starts with User: or Assistant:",
+      "rows_left": 502635
+    },
+    {
+      "step": "12. not every test expects None",
+      "rows_left": 494810
+    },
+    {
+      "step": "one row per problem text",
+      "rows_left": 472765
+    },
+    {
+      "step": "at most 3 rows per tested name",
+      "rows_left": 132220
+    }
+  ],
+  "mix": {
+    "before_the_cap": {
+      "rows": 472765,
+      "domain": {
+        "algorithmic": 83271,
+        "generic": 389494
+      },
+      "generation_algorithm": {
+        "evol-instruct": 186035,
+        "self-instruct": 286730
+      }
+    },
+    "after_the_cap": {
+      "rows": 132220,
+      "domain": {
+        "algorithmic": 12193,
+        "generic": 120027
+      },
+      "generation_algorithm": {
+        "evol-instruct": 103690,
+        "self-instruct": 28530
+      }
+    }
+  },
+  "held_out": {
+    "function_names_in_the_table": 15282,
+    "function_names_in_the_strict_pool": 1798,
+    "rows_in_the_strict_pool": 2667,
+    "rows_taken_out_of_this_recipes_pool": 2667
+  },
+  "training_pool_rows": 129553,
+  "training_candidates": {
+    "candidates_examined": 10001,
+    "dropped": {
+      "longer than 1024 tokens": 44,
+      "resembles an MBPP problem": 52
+    },
+    "dropped_as_mbpp_near_duplicates": [
+      {
+        "id": "6fb55244f70088254fbabe90781cc64f",
+        "reason": "MBPP: shares 2 test cases with sanitized/test/80"
+      },
+      {
+        "id": "bafb37df9a67e29dd792b53c20ba5e2d",
+        "reason": "MBPP: shares 2 test cases with full/train/768"
+      },
+      {
+        "id": "b6c5b4eb3e6691d1ff8db4f0f800176a",
+        "reason": "MBPP: shares 2 test cases with full/train/935"
+      },
+      {
+        "id": "41a83bd95364bbec70ad4ef74def7b7d",
+        "reason": "MBPP: shares 2 test cases with full/test/235"
+      },
+      {
+        "id": "556240aa64ef2c87c8556089a92695e5",
+        "reason": "MBPP: shares 2 test cases with sanitized/test/80"
+      },
+      {
+        "id": "0fc0f7f70eac32b0e338ae2732ae425b",
+        "reason": "MBPP: shares 2 test cases with full/test/78"
+      },
+      {
+        "id": "e92078890927f86ead965fdc75d6f045",
+        "reason": "MBPP: shares 2 test cases with full/test/234"
+      },
+      {
+        "id": "533772bfb83e5125db349e00ba85707c",
+        "reason": "MBPP: shares 2 test cases with full/train/935"
+      },
+      {
+        "id": "3e45385b7491f402b8f7007edc57cf82",
+        "reason": "MBPP: shares 2 test cases with full/train/768"
+      },
+      {
+        "id": "cb8aaed3d4bd8c83042c88c0d298cc3d",
+        "reason": "MBPP: shares 2 test cases with full/test/447"
+      },
+      {
+        "id": "f22c34fc58c7848039e81730100388ef",
+        "reason": "MBPP: shares 2 test cases with full/test/68"
+      },
+      {
+        "id": "33680961c82a5433281bb9eadd6f7cf3",
+        "reason": "MBPP: shares 2 test cases with full/test/504"
+      },
+      {
+        "id": "5e86c2efb0894a5fbac9cbac55b3d193",
+        "reason": "MBPP: shares 2 test cases with full/test/234"
+      },
+      {
+        "id": "d81692f22cd95e2bbfee9b54cd21f3e9",
+        "reason": "MBPP: shares 2 test cases with full/test/72"
+      },
+      {
+        "id": "57370e1d1209125e7c4c308a06b1be41",
+        "reason": "MBPP: shares 2 test cases with full/test/340"
+      },
+      {
+        "id": "2f6bc3c7830e2ecca35e85374cdf1ceb",
+        "reason": "MBPP: shares 2 test cases with full/train/855"
+      },
+      {
+        "id": "a381a7cedf344163929159ee995da45b",
+        "reason": "MBPP: shares 2 test cases with sanitized/test/80"
+      },
+      {
+        "id": "fc5b84c69c63d985d10c66a6835d0e0a",
+        "reason": "MBPP: shares 2 test cases with full/train/855"
+      },
+      {
+        "id": "a984ec2267159be3a5bb4b33d95fd3dd",
+        "reason": "MBPP: shares 2 test cases with full/test/72"
+      },
+      {
+        "id": "32c8903f40ca299fc98aa1f4d3a991cc",
+        "reason": "MBPP: shares 2 test cases with full/train/935"
+      },
+      {
+        "id": "566733ec3387135d51b389f38b0518f5",
+        "reason": "MBPP: shares 2 test cases with full/test/340"
+      },
+      {
+        "id": "883012ff5cb89085709532dd304e346a",
+        "reason": "MBPP: shares 2 test cases with full/train/670"
+      },
+      {
+        "id": "b70b17b9316fb9e9daa94e03c6c41c1c",
+        "reason": "MBPP: shares 2 test cases with full/test/483"
+      },
+      {
+        "id": "328bca26e80531a80140f0160b332730",
+        "reason": "MBPP: shares 3 test cases with full/validation/583"
+      },
+      {
+        "id": "4b9920e3c93b626513746bf23d924b9f",
+        "reason": "MBPP: shares 3 test cases with full/train/873"
+      },
+      {
+        "id": "7e8017e805c583091a5be2024eb69456",
+        "reason": "MBPP: shares 3 test cases with full/test/68"
+      },
+      {
+        "id": "a05793587f3dc136a8925e870242441b",
+        "reason": "MBPP: shares 2 test cases with full/test/72"
+      },
+      {
+        "id": "c68c8dea4c1af71584d372044ad0a383",
+        "reason": "MBPP: shares 2 test cases with sanitized/test/406"
+      },
+      {
+        "id": "ab5e3378dd6fd82ba1674924cbfb4df9",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      },
+      {
+        "id": "fa9f1a8b59116c170bb3187000f91a6d",
+        "reason": "MBPP: shares 2 test cases with full/test/281"
+      },
+      {
+        "id": "26180c8a1ed65197d8af0c08753f1b33",
+        "reason": "MBPP: shares 3 test cases with full/train/685"
+      },
+      {
+        "id": "5ebe0735b9750b42e5f4886f10317842",
+        "reason": "MBPP: shares 2 test cases with full/train/685"
+      },
+      {
+        "id": "898d5b92468eea48972eff0209e32317",
+        "reason": "MBPP: shares 2 test cases with sanitized/test/80"
+      },
+      {
+        "id": "8e114c87a11ecda56042379c4ac42478",
+        "reason": "MBPP: shares 2 test cases with full/test/238"
+      },
+      {
+        "id": "93fa18b733248aee11f87afd0110869c",
+        "reason": "MBPP: shares 3 test cases with full/test/169"
+      },
+      {
+        "id": "eee2b7ba70b6ce211ad5bb5ef943349d",
+        "reason": "MBPP: shares 2 test cases with full/test/72"
+      },
+      {
+        "id": "b993527e9702321d855acff9ff638b5c",
+        "reason": "MBPP: shares 2 test cases with full/train/685"
+      },
+      {
+        "id": "001897e39e82fcc7725a666034fecae6",
+        "reason": "MBPP: shares 3 test cases with full/validation/541"
+      },
+      {
+        "id": "52c0941c016bd480a652728f0e6a4f8f",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      },
+      {
+        "id": "549c35a94369c29d1b4f3e47d8e98ffe",
+        "reason": "MBPP: shares 2 test cases with full/train/885"
+      },
+      {
+        "id": "7de3de591c63565a727ce041b755e0b1",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      },
+      {
+        "id": "10e0f155ebb675244cc626adb3b64d47",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      },
+      {
+        "id": "1b60960aec24047883d438c01f8eda4e",
+        "reason": "MBPP: shares 2 test cases with full/test/281"
+      },
+      {
+        "id": "9e78f5b5b2395b1eb5fdd8191396ca02",
+        "reason": "MBPP: shares 2 test cases with full/train/885"
+      },
+      {
+        "id": "a090ad81a07609524ad56ed1ebaf0513",
+        "reason": "MBPP: shares 2 test cases with full/test/483"
+      },
+      {
+        "id": "9b2d76d5d9edb802cb10d265a6b3578d",
+        "reason": "MBPP: shares 3 test cases with full/train/685"
+      },
+      {
+        "id": "d659bb3c62140bcbd9b8ab38956fbc58",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      },
+      {
+        "id": "fe189297456eabc211263158358d2754",
+        "reason": "MBPP: shares 3 test cases with full/train/685"
+      },
+      {
+        "id": "983572d272edaa877190a719a6ac5a0f",
+        "reason": "MBPP: shares 3 test cases with full/train/685"
+      },
+      {
+        "id": "4b356751891c5b70f0cd9b100bd9707d",
+        "reason": "MBPP: shares 2 test cases with full/test/155"
+      },
+      {
+        "id": "7a9c6528f64f74791a890b95fb8f2e18",
+        "reason": "MBPP: shares 2 test cases with full/train/855"
+      },
+      {
+        "id": "b0e24684083beb64e3fb9669f721c25f",
+        "reason": "MBPP: shares 2 test cases with full/test/256"
+      }
+    ]
+  },
+  "held_out_candidates": {
+    "candidates_examined": 626,
+    "dropped": {
+      "longer than 1024 tokens": 5,
+      "resembles an MBPP problem": 1
+    },
+    "dropped_as_mbpp_near_duplicates": [
+      {
+        "id": "cc72fe4c57436e77d20a6151faa5173a",
+        "reason": "MBPP: shares 3 test cases with full/train/873"
+      }
+    ]
+  },
+  "mbpp_reference_problems": 1401,
+  "files": {
+    "train_200.jsonl": {
+      "rows": 200,
+      "domain": {
+        "algorithmic": 18,
+        "generic": 182
+      },
+      "generation_algorithm": {
+        "evol-instruct": 157,
+        "self-instruct": 43
+      },
+      "length_group": {
+        "long": 66,
+        "medium": 68,
+        "short": 66
+      },
+      "prompt_variant": {
+        "plain": 56,
+        "with_tests": 144
+      },
+      "tokens": 103653,
+      "answer_tokens": 39054,
+      "median_tokens_per_example": 504,
+      "longest_example_in_tokens": 976,
+      "estimated_dollars_for_one_pass": 0.15
+    },
+    "train_2000.jsonl": {
+      "rows": 2000,
+      "domain": {
+        "algorithmic": 192,
+        "generic": 1808
+      },
+      "generation_algorithm": {
+        "evol-instruct": 1564,
+        "self-instruct": 436
+      },
+      "length_group": {
+        "long": 666,
+        "medium": 668,
+        "short": 666
+      },
+      "prompt_variant": {
+        "plain": 687,
+        "with_tests": 1313
+      },
+      "tokens": 1016635,
+      "answer_tokens": 384654,
+      "median_tokens_per_example": 492,
+      "longest_example_in_tokens": 988,
+      "estimated_dollars_for_one_pass": 1.49
+    },
+    "train_8000.jsonl": {
+      "rows": 8000,
+      "domain": {
+        "algorithmic": 794,
+        "generic": 7206
+      },
+      "generation_algorithm": {
+        "evol-instruct": 6133,
+        "self-instruct": 1867
+      },
+      "length_group": {
+        "long": 2666,
+        "medium": 2668,
+        "short": 2666
+      },
+      "prompt_variant": {
+        "plain": 2802,
+        "with_tests": 5198
+      },
+      "tokens": 4030659,
+      "answer_tokens": 1535439,
+      "median_tokens_per_example": 488,
+      "longest_example_in_tokens": 1023,
+      "estimated_dollars_for_one_pass": 5.9
+    },
+    "../held_out_500.jsonl": {
+      "rows": 500,
+      "domain": {
+        "algorithmic": 56,
+        "generic": 444
+      },
+      "generation_algorithm": {
+        "evol-instruct": 378,
+        "self-instruct": 122
+      },
+      "length_group": {
+        "long": 166,
+        "medium": 168,
+        "short": 166
+      },
+      "prompt_variant": {
+        "plain": 157,
+        "with_tests": 343
+      },
+      "tokens": 253719,
+      "answer_tokens": 96746,
+      "median_tokens_per_example": 488,
+      "longest_example_in_tokens": 1019,
+      "estimated_dollars_for_one_pass": 0.37
+    }
+  }
+}

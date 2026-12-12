@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen3.5-9B-Base",
+  "renderer": "role_colon",
+  "from": "Qwen/Qwen3.5-9B-Base",
+  "rank_requested": 32,
+  "batch_size": 16,
+  "learning_rate": 0.0001,
+  "epochs": 1,
+  "max_length": 4096,
+  "train_sha256": "3b3ae218c707bdc3f68ce75a311c6da790052f0c00899e8f6a6aa9fcced8138d",
+  "examples_per_epoch": 16000,
+  "rendered_tokens_per_epoch": 11201795,
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "state_path": "tinker://47efe641-3f9b-50db-bd20-d3203d7e0107:train:0/weights/tulu-multitask-16k-epoch1",
+      "path": "tinker://47efe641-3f9b-50db-bd20-d3203d7e0107:train:0/sampler_weights/tulu-multitask-16k-epoch1",
+      "published": true
+    }
+  ],
+  "minutes": 67.48324584960938
+}

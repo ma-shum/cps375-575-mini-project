@@ -1,0 +1,152 @@
+{
+  "kind": "reinforcement learning after SFT (the CPS 575 extension)",
+  "checkpoint_path": "tinker://321aec17-8930-5770-b850-069366de387f:train:0/sampler_weights/rl-math-trial",
+  "training_state_path": "tinker://321aec17-8930-5770-b850-069366de387f:train:0/weights/rl-math-trial",
+  "started_from": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "training": {
+    "steps_planned": 2,
+    "steps_done": 2,
+    "problems_per_step": 16,
+    "group_size": 8,
+    "max_tokens": 1024,
+    "learning_rate": 1e-05,
+    "format_penalty": 0.1,
+    "loss_fn": "importance_sampling",
+    "sampling_temperature": 1.0,
+    "seed": 575
+  },
+  "published": false,
+  "checkpoint_name": "rl-math-trial",
+  "expires_after_days": 7.0,
+  "data": {
+    "dataset": "DigitalLearningGmbH/MATH-lighteval",
+    "file": "data/train-00000-of-00001.parquet",
+    "revision": "0530c78699ea5e8eb5530600900e1f328b48acad",
+    "split": "train",
+    "problems_read": 7500,
+    "left_out_no_answer_in_a_box": 2,
+    "levels": "all",
+    "left_out_for_their_level": 0,
+    "dropped_shares_text_with_a_benchmark": 4,
+    "held_out_problems": 20,
+    "training_problems": 7474,
+    "prompt_wordings": [
+      "Here is a math problem. Work it out one step at a time, and finish with a last line of the form \"ANSWER: <answer>\", where <answer> is the final answer by itself, in its simplest form.\n\n{question}",
+      "{question}\n\nShow your reasoning. Then give the final answer on the last line, written as \"ANSWER: <answer>\": the answer by itself, simplified, with LaTeX where it is needed and without \\boxed. Write nothing after that line.",
+      "Work through this problem and explain each step briefly.\n\n{question}\n\nEnd your reply with the line \"ANSWER: <answer>\", giving only the final answer in its simplest form.",
+      "Problem: {question}\n\nThink it through carefully. When you are done, put the final answer alone on the last line, in the form \"ANSWER: <answer>\"."
+    ]
+  },
+  "tokens": {
+    "prompts": 32372,
+    "sampled": 57913,
+    "trained_on": 74297
+  },
+  "estimated_cost_dollars": 0.17,
+  "started": "2026-12-09 21:48:56",
+  "minutes": 1.0,
+  "stopped_early": null,
+  "held_out": [
+    {
+      "step": 0,
+      "accuracy": 0.55,
+      "answer_line_share": 0.8,
+      "ended_share": 0.9,
+      "prompt_tokens": 2290,
+      "sampled_tokens": 4353,
+      "examples": [
+        {
+          "id": "math-train-3423",
+          "gold": "2",
+          "right": false,
+          "extracted_answer": "",
+          "response": "We are given that $f\\left(\\frac{1}{x}\\right) = xf(x)$ for all $x \\in S$.  Substituting $x = 1,$ we get\n\\[f(1) = 1 \\cdot f(1),\\]so $f(1) = f(1),$ which is true for all $f(1).$\n\nWe are also given that $f\\left(\\frac{1}{x}\\right) + f\\left(\\frac{1}{y}\\right) = 1 + f\\left(\\frac{1}{x + y}\\right)$ for all $x \\in S$ and $y \\in S$ such that $x + y \\in S.$  Substituting $x = 1$ and $y = 1,$ we get\n\\[f(1) + f(1) = 1 + f\\left(\\frac{1}{2}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f(1) = 1 + f\\left(\\frac{1}{2}\\right).\\]Substituting $x = 2$ and $y = 2,$ we get\n\\[f\\left(\\frac{1}{2}\\right) + f\\left(\\frac{1}{2}\\right) = 1 + f\\left(\\frac{1}{4}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{2}\\right) = 1 + f\\left(\\frac{1}{4}\\right).\\]Substituting $x = 4$ and $y = 4,$ we get\n\\[f\\left(\\frac{1}{4}\\right) + f\\left(\\frac{1}{4}\\right) = 1 + f\\left(\\frac{1}{8}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{4}\\right) = 1 + f\\left(\\frac{1}{8}\\right).\\]Substituting $x = 8$ and $y = 8,$ we get\n\\[f\\left(\\frac{1}{8}\\right) + f\\left(\\frac{1}{8}\\right) = 1 + f\\left(\\frac{1}{16}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{8}\\right) = 1 + f\\left(\\frac{1}{16}\\right).\\]Substituting $x = 16$ and $y = 16,$ we get\n\\[f\\left(\\frac{1}{16}\\right) + f\\left(\\frac{1}{16}\\right) = 1 + f\\left(\\frac{1}{32}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{16}\\right) = 1 + f\\left(\\frac{1}{32}\\right).\\]Substituting $x = 32$ and $y = 32,$ we get\n\\[f\\left(\\frac{1}{32}\\right) + f\\left(\\frac{1}{32}\\right) = 1 + f\\left(\\frac{1}{64}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{32}\\right) = 1 + f\\left(\\frac{1}{64}\\right).\\]Substituting $x = 64$ and $y = 64,$ we get\n\\[f\\left(\\frac{1}{64}\\right) + f\\left(\\frac{1}{64}\\right) = 1 + f\\left(\\frac{1}{128}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{64}\\right) = 1 + f\\left(\\frac{1}{128}\\right).\\]Substituting $x = 128$ and $y = 128,$ we get\n\\[f\\le"
+        },
+        {
+          "id": "math-train-6210",
+          "gold": "39",
+          "right": true,
+          "extracted_answer": "39",
+          "response": "The greatest common divisor of 30 and 81 is 3. The least common multiple of 36 and 12 is 36. The sum of 3 and 36 is 39.\nANSWER: 39"
+        },
+        {
+          "id": "math-train-4242",
+          "gold": "59955",
+          "right": false,
+          "extracted_answer": "",
+          "response": "We can see that $b(p)$ is the integer part of $\\sqrt{p}$.\nWe can see that $b(p)=1$ for $p=1,2,3$\n$b(p)=2$ for $p=4,5,6,7,8$\n$b(p)=3$ for $p=9,10,11,12,13,14,15$\n$b(p)=4$ for $p=16,17,18,19,20,21,22,23,24$\n$b(p)=5$ for $p=25,26,27,28,29,30,31,32,33,34,35,36$\n$b(p)=6$ for $p=37,38,39,40,41,42,43,44,45,46,47,48,49$\n$b(p)=7$ for $p=50,51,52,53,54,55,56,57,58,59,60,61,62,63,64$\n$b(p)=8$ for $p=65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81$\n$b(p)=9$ for $p=82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99$\n$b(p)=10$ for $p=100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121$\n$b(p)=11$ for $p=122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144$\n$b(p)=12$ for $p=145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169$\n$b(p)=13$ for $p=170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196$\n$b(p)=14$ for $p=197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225$\n$b(p)=15$ for $p=226,227,228,229,230,231,232,233,234,235,236,237,238,"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "accuracy": 0.55,
+      "answer_line_share": 0.85,
+      "ended_share": 0.95,
+      "prompt_tokens": 2290,
+      "sampled_tokens": 3571,
+      "examples": [
+        {
+          "id": "math-train-3423",
+          "gold": "2",
+          "right": false,
+          "extracted_answer": "",
+          "response": "We are given that $f\\left(\\frac{1}{x}\\right) = xf(x)$ for all $x \\in S$.  Substituting $x = 1,$ we get\n\\[f(1) = 1 \\cdot f(1),\\]so $f(1) = f(1),$ which is true for all $f(1).$\n\nWe are also given that $f\\left(\\frac{1}{x}\\right) + f\\left(\\frac{1}{y}\\right) = 1 + f\\left(\\frac{1}{x + y}\\right)$ for all $x \\in S$ and $y \\in S$ such that $x + y \\in S.$  Substituting $x = 1$ and $y = 1,$ we get\n\\[f(1) + f(1) = 1 + f\\left(\\frac{1}{2}\\right).\\]Since $f(1) = f(1),$ this simplifies to\n\\[2f(1) = 1 + f\\left(\\frac{1}{2}\\right).\\]Substituting $x = \\frac{1}{2}$ and $y = \\frac{1}{2},$ we get\n\\[f(2) + f(2) = 1 + f(1),\\]so $2f(2) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f(2) = 1 + f(1).\\]Substituting $x = 2$ and $y = 2,$ we get\n\\[f\\left(\\frac{1}{2}\\right) + f\\left(\\frac{1}{2}\\right) = 1 + f(1),\\]so $2f\\left(\\frac{1}{2}\\right) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{2}\\right) = 1 + f(1).\\]Substituting $x = \\frac{1}{2}$ and $y = \\frac{1}{2},$ we get\n\\[f(2) + f(2) = 1 + f(1),\\]so $2f(2) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f(2) = 1 + f(1).\\]Substituting $x = 2$ and $y = 2,$ we get\n\\[f\\left(\\frac{1}{2}\\right) + f\\left(\\frac{1}{2}\\right) = 1 + f(1),\\]so $2f\\left(\\frac{1}{2}\\right) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{2}\\right) = 1 + f(1).\\]Substituting $x = \\frac{1}{2}$ and $y = \\frac{1}{2},$ we get\n\\[f(2) + f(2) = 1 + f(1),\\]so $2f(2) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f(2) = 1 + f(1).\\]Substituting $x = 2$ and $y = 2,$ we get\n\\[f\\left(\\frac{1}{2}\\right) + f\\left(\\frac{1}{2}\\right) = 1 + f(1),\\]so $2f\\left(\\frac{1}{2}\\right) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f\\left(\\frac{1}{2}\\right) = 1 + f(1).\\]Substituting $x = \\frac{1}{2}$ and $y = \\frac{1}{2},$ we get\n\\[f(2) + f(2) = 1 + f(1),\\]so $2f(2) = 1 + f(1).$  Since $f(1) = f(1),$ this simplifies to\n\\[2f(2) = 1 + f(1).\\]Substituting $x = 2$ and $y = 2,$ we get\n\\[f\\left(\\frac{1}{2}\\right) + f\\left"
+        },
+        {
+          "id": "math-train-6210",
+          "gold": "39",
+          "right": true,
+          "extracted_answer": "39",
+          "response": "The greatest common divisor of 30 and 81 is 3.\nThe least common multiple of 36 and 12 is 36.\nThe sum of 3 and 36 is 39.\nANSWER: 39"
+        },
+        {
+          "id": "math-train-4242",
+          "gold": "59955",
+          "right": false,
+          "extracted_answer": "",
+          "response": "We can see that $b(p)$ is the integer part of $\\sqrt{p}$.\nSo, we can write $S$ as\n\\[\\sum_{p=1}^{2007} b(p) = \\sum_{k=1}^{44} k \\cdot (2k+1) = \\sum_{k=1}^{44} (2k^2 + k) = 2 \\sum_{k=1}^{44} k^2 + \\sum_{k=1}^{44} k.\\]\nUsing the formulas for the sum of the first $n$ squares and the sum of the first $n$ integers, we get\n\\[S = 2 \\cdot \\frac{44 \\cdot 45 \\cdot 89}{6} + \\frac{44 \\cdot 45}{2} = 59400 + 990 = 60390.\\]\nTherefore, the answer is $\\boxed{60390}$."
+        }
+      ]
+    }
+  ],
+  "intermediate_checkpoints": [],
+  "steps": [
+    {
+      "step": 1,
+      "problems": 16,
+      "answers": 128,
+      "mean_reward": 0.3789062499999999,
+      "accuracy": 0.390625,
+      "answer_line_share": 0.8828125,
+      "ended_share": 0.9921875,
+      "problems_with_signal": 14,
+      "problems_all_right": 1,
+      "problems_all_wrong": 4,
+      "answers_trained_on": 112,
+      "prompt_tokens": 14896,
+      "sampled_tokens": 23723,
+      "trained_tokens": 35263,
+      "seconds": 33.5
+    },
+    {
+      "step": 2,
+      "problems": 16,
+      "answers": 128,
+      "mean_reward": 0.4046874999999999,
+      "accuracy": 0.4140625,
+      "answer_line_share": 0.90625,
+      "ended_share": 0.9921875,
+      "problems_with_signal": 16,
+      "problems_all_right": 0,
+      "problems_all_wrong": 2,
+      "answers_trained_on": 128,
+      "prompt_tokens": 12896,
+      "sampled_tokens": 26266,
+      "trained_tokens": 39034,
+      "seconds": 16.5
+    }
+  ]
+}

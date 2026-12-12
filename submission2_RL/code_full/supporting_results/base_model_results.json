@@ -1,0 +1,21 @@
+{
+  "type": "baseline",
+  "models": {
+    "Qwen/Qwen3.5-9B-Base": {
+      "google/IFEval/prompt_strict_acc": 0.6062846580406654,
+      "google/IFEval/prompt_strict_stderr": 0.021024834145872404,
+      "google/IFEval/prompt_loose_acc": 0.6266173752310537,
+      "google/IFEval/prompt_loose_stderr": 0.020815238376834456,
+      "google/IFEval/inst_strict_acc": 0.63189448441247,
+      "google/IFEval/inst_strict_stderr": 0.02029216844659646,
+      "google/IFEval/inst_loose_acc": 0.6522781774580336,
+      "google/IFEval/inst_loose_stderr": 0.020176886208534178,
+      "google/IFEval/final_acc": 0.6292686737855556,
+      "google/IFEval/final_stderr": 0.02193230640213305,
+      "math500/accuracy": 0.152,
+      "math500/stderr": 0.016071982367911835,
+      "mbpp/accuracy": 0.7198443579766537,
+      "mbpp/stderr": 0.02806719464251655
+    }
+  }
+}

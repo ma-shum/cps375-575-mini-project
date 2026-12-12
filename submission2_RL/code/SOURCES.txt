@@ -1,0 +1,35 @@
+Where every file of this folder comes from. Written on 2026-12-11 by the script that assembled the folder.
+README.md, checkpoints.json and this file were written for the folder. Every other file is an unchanged copy.
+Columns: the first 16 characters of the file's SHA-256, the file, its source.
+Branches are those of the team's repository: code-data at 8349c31, tulu_only at f9689e9, eva at d3f380b.
+
+6f90de33242733de  README.md  <-  written for this folder with AI (Claude Code, model claude-fable-5-2) on 2026-12-11
+c5e9bdbe67c7c89b  checkpoints.json  <-  written for this folder from the run records and the two evaluation files
+6bafbe2e95e30c39  data/tulu_general/excluded_overlap.jsonl  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/excluded_overlap.jsonl
+887de6f3e33cc434  data/tulu_general/summary.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/summary.json
+e412027653262187  data/tulu_general/train.jsonl  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/train.jsonl
+e75ca36caeb90693  data/tulu_general/tulu_checkpoint.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/tulu_checkpoint.json
+9b21017288a5ef52  data/tulu_general/tulu_results.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/tulu_results.json
+e3b0c44298fc1c14  evaluation/__init__.py  <-  branch code-data, commit 8349c31: evaluation/__init__.py
+4a924e7c7a9b8563  evaluation/eval_all.py  <-  branch code-data, commit 8349c31: evaluation/eval_all.py
+26cfaa41478e67f4  evaluation/eval_code.py  <-  branch code-data, commit 8349c31: evaluation/eval_code.py
+3e8ba1c9a05223e4  evaluation/eval_ifeval.py  <-  branch code-data, commit 8349c31: evaluation/eval_ifeval.py
+5d5089dcd38249a9  evaluation/eval_math.py  <-  branch code-data, commit 8349c31: evaluation/eval_math.py
+3bc1bcab91793db8  evaluation/math_scorer.py  <-  branch code-data, commit 8349c31: evaluation/math_scorer.py
+5ebe39c2033360e6  evaluation/renderer_utils.py  <-  branch code-data, commit 8349c31: evaluation/renderer_utils.py
+3912084059f88796  evaluation/run_eval.sh  <-  branch code-data, commit 8349c31: evaluation/run_eval.sh
+21f1e68cb2cbcea0  evaluation/test_train_and_publish.py  <-  branch code-data, commit 8349c31: evaluation/test_train_and_publish.py
+0e4b3d383158b8a4  evaluation/train_and_publish.py  <-  branch code-data, commit 8349c31: evaluation/train_and_publish.py
+4eb3953134471f93  extension_results.json  <-  a copy of rl_extension/results/rl_gsm8k_math45x2_results.json (commit 8349c31)
+6e963ee7bd5425fa  requirements.txt  <-  branch code-data, commit 8349c31: requirements.txt
+7583e5952c60e465  rl_extension/README.md  <-  branch code-data, commit 8349c31: rl_extension/README.md
+e1a8ad5da7f47743  rl_extension/results/rl_gsm8k_math45_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_math45_results.json
+9463089baa775453  rl_extension/results/rl_gsm8k_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_results.json
+fe66d573035c2387  rl_extension/runs/rl-gsm8k-math45_20261210-211905.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k-math45_20261210-211905.json
+4daeacbc028fe31c  rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json
+367f70fdc282eb1e  rl_extension/runs/rl-gsm8k_20261209-211507.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k_20261209-211507.json
+9cdf63bf2d83c18a  rl_extension/test_train_rl.py  <-  branch code-data, commit 8349c31: rl_extension/test_train_rl.py
+a1c7261654f9884e  rl_extension/train_rl.py  <-  branch code-data, commit 8349c31: rl_extension/train_rl.py
+4e1997624fa09837  sft_baseline/run_tulu_only.py  <-  branch tulu_only (Monet), commit f9689e9: Tulu Only, No Code:Math/run_tulu_only.py
+42a388a52ac50cc8  sft_results.json  <-  a copy of rl_extension/results/sft_results.json (commit 8349c31)
+(this file)       SOURCES.txt  <-  written for this folder

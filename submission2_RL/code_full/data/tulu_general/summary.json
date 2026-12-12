@@ -1,0 +1,144 @@
+{
+  "source": {
+    "dataset": "allenai/tulu-3-sft-mixture",
+    "revision": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+    "config": "default",
+    "split": "train"
+  },
+  "references": {
+    "ifeval": {
+      "dataset": "google/IFEval",
+      "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+      "config": null,
+      "split": "train",
+      "items": 541
+    },
+    "math500": {
+      "dataset": "HuggingFaceH4/MATH-500",
+      "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+      "config": null,
+      "split": "test",
+      "items": 500
+    },
+    "mbpp": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "test",
+      "items": 257
+    },
+    "mbpp_full_train": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "train",
+      "items": 374
+    },
+    "mbpp_full_validation": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "validation",
+      "items": 90
+    },
+    "mbpp_full_test": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "test",
+      "items": 500
+    },
+    "mbpp_full_prompt": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "full",
+      "split": "prompt",
+      "items": 10
+    },
+    "mbpp_sanitized_train": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "train",
+      "items": 120
+    },
+    "mbpp_sanitized_validation": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "validation",
+      "items": 43
+    },
+    "mbpp_sanitized_prompt": {
+      "dataset": "google-research-datasets/mbpp",
+      "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+      "config": "sanitized",
+      "split": "prompt",
+      "items": 7
+    }
+  },
+  "model": "Qwen/Qwen3.5-9B-Base",
+  "renderer": "role_colon",
+  "seed": 375,
+  "max_rendered_tokens": 1024,
+  "counts_by_source": {
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": {
+      "input": 29980,
+      "topic_or_format_filter": 3015,
+      "screened_from_ranked_pool": 4647,
+      "over_1024": 144,
+      "duplicate": 2,
+      "overlap": 1
+    },
+    "ai2-adapt-dev/no_robots_converted": {
+      "input": 9500,
+      "invalid_pair": 795,
+      "topic_or_format_filter": 188,
+      "screened_from_ranked_pool": 3560,
+      "over_1024": 60
+    },
+    "ai2-adapt-dev/flan_v2_converted": {
+      "input": 89982,
+      "topic_or_format_filter": 462,
+      "screened_from_ranked_pool": 2083,
+      "over_1024": 74,
+      "duplicate": 9
+    }
+  },
+  "splits": {
+    "train": {
+      "examples": 8000,
+      "by_source": {
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 3600,
+        "ai2-adapt-dev/no_robots_converted": 2800,
+        "ai2-adapt-dev/flan_v2_converted": 1600
+      },
+      "detected_benchmark_matches": 0,
+      "rendered_tokens": 2455135,
+      "sha256": "e41202765326218738693831b489c88d23a4d082a95b2335cb665762c358b7aa"
+    },
+    "validation": {
+      "examples": 1000,
+      "by_source": {
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 450,
+        "ai2-adapt-dev/no_robots_converted": 350,
+        "ai2-adapt-dev/flan_v2_converted": 200
+      },
+      "detected_benchmark_matches": 0,
+      "rendered_tokens": 308215,
+      "sha256": "c1bbd99a27d5bee3ae97e840729027704ce9d95a709dd191257d4af24bea0e1b"
+    },
+    "test": {
+      "examples": 1000,
+      "by_source": {
+        "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 450,
+        "ai2-adapt-dev/no_robots_converted": 350,
+        "ai2-adapt-dev/flan_v2_converted": 200
+      },
+      "detected_benchmark_matches": 0,
+      "rendered_tokens": 307643,
+      "sha256": "b2f2f04f555290ead489f739617c70fa528606c2f995324a9b94f9b5e1ba5f30"
+    }
+  },
+  "index_rule": "13 normalized words, whole shorter references, or at least four shared unique word trigrams covering at least 75% of a benchmark prompt's trigrams. Both chat turns are screened. This is a lexical test."
+}

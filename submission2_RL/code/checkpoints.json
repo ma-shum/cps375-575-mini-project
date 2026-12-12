@@ -1,0 +1,89 @@
+{
+  "base_model": "Qwen/Qwen3.5-9B-Base",
+  "renderer_name": "role_colon",
+  "sft_baseline": {
+    "name": "tulu-general-epoch1",
+    "checkpoint_path": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+    "evaluation_file": "sft_results.json",
+    "training_receipt": "data/tulu_general/tulu_checkpoint.json",
+    "scores_percent": {
+      "ifeval": 69.57,
+      "math500": 63.6,
+      "mbpp": 75.88
+    }
+  },
+  "extension_and_final_checkpoint": {
+    "name": "rl-gsm8k-math45x2",
+    "checkpoint_path": "tinker://8b63eb78-7588-5bc3-83a6-a0dca38995b8:train:0/sampler_weights/rl-gsm8k-math45x2",
+    "evaluation_file": "extension_results.json",
+    "run_record": "rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json",
+    "published": true,
+    "expires_after_days": null,
+    "scores_percent": {
+      "ifeval": 79.67,
+      "math500": 86.8,
+      "mbpp": 75.88
+    }
+  },
+  "stages_of_the_final_checkpoint": [
+    {
+      "stage": 1,
+      "kind": "SFT",
+      "name": "tulu-general-epoch1",
+      "checkpoint_path": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+      "started_from": "Qwen/Qwen3.5-9B-Base",
+      "record": "data/tulu_general/tulu_checkpoint.json"
+    },
+    {
+      "stage": 2,
+      "kind": "RL",
+      "name": "rl-gsm8k",
+      "checkpoint_path": "tinker://2dc20fd6-941b-5814-92d6-7fb845bad8af:train:0/sampler_weights/rl-gsm8k",
+      "training_state_path": "tinker://2dc20fd6-941b-5814-92d6-7fb845bad8af:train:0/weights/rl-gsm8k",
+      "started_from": "tinker://7086dbdf-deb9-5fa1-acd2-2408bde4a1a5:train:0/sampler_weights/tulu-general-epoch1",
+      "dataset": "openai/gsm8k",
+      "levels": null,
+      "steps": 40,
+      "minutes": 8.7,
+      "estimated_cost_dollars": 6.65,
+      "published": true,
+      "record": "rl_extension/runs/rl-gsm8k_20261209-211507.json"
+    },
+    {
+      "stage": 3,
+      "kind": "RL",
+      "name": "rl-gsm8k-math45",
+      "checkpoint_path": "tinker://246e1feb-b028-52a6-b828-f15dbec621ae:train:0/sampler_weights/rl-gsm8k-math45",
+      "training_state_path": "tinker://246e1feb-b028-52a6-b828-f15dbec621ae:train:0/weights/rl-gsm8k-math45",
+      "started_from": "tinker://2dc20fd6-941b-5814-92d6-7fb845bad8af:train:0/weights/rl-gsm8k",
+      "dataset": "DigitalLearningGmbH/MATH-lighteval",
+      "levels": [
+        4,
+        5
+      ],
+      "steps": 40,
+      "minutes": 15.0,
+      "estimated_cost_dollars": 25.56,
+      "published": true,
+      "record": "rl_extension/runs/rl-gsm8k-math45_20261210-211905.json"
+    },
+    {
+      "stage": 4,
+      "kind": "RL",
+      "name": "rl-gsm8k-math45x2",
+      "checkpoint_path": "tinker://8b63eb78-7588-5bc3-83a6-a0dca38995b8:train:0/sampler_weights/rl-gsm8k-math45x2",
+      "training_state_path": "tinker://8b63eb78-7588-5bc3-83a6-a0dca38995b8:train:0/weights/rl-gsm8k-math45x2",
+      "started_from": "tinker://246e1feb-b028-52a6-b828-f15dbec621ae:train:0/weights/rl-gsm8k-math45",
+      "dataset": "DigitalLearningGmbH/MATH-lighteval",
+      "levels": [
+        4,
+        5
+      ],
+      "steps": 40,
+      "minutes": 19.1,
+      "estimated_cost_dollars": 30.91,
+      "published": true,
+      "record": "rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json"
+    }
+  ]
+}

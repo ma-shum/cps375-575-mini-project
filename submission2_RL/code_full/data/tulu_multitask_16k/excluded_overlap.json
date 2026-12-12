@@ -1,0 +1,817 @@
+[
+  {
+    "id": "personahub_3sol91w9u6fj90qu0ngxyfun",
+    "source": "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980",
+    "reference": "ifeval:149"
+  },
+  {
+    "id": "personahub_j7qsdn3bjzr0i8rpi3xtl78f",
+    "source": "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980",
+    "reference": "ifeval:175"
+  },
+  {
+    "id": "personahub_29y0iasnb4thuwxkrxwqgeki",
+    "source": "ai2-adapt-dev/personahub_math_v5_regen_149960",
+    "reference": "math500:134"
+  },
+  {
+    "id": "personahub_8n9z91ql14mnyzh5h029i23q",
+    "source": "ai2-adapt-dev/tulu_v3.9_personahub_math_interm_algebra_20k",
+    "reference": "mbpp_full_test:142"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_29235",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_59389",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:40"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_102648",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_93031",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:272"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_103469",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:326"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_20601",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_60945",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_106683",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:19"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_45773",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_57285",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:2"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_26978",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:306"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_33399",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_18553",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_93660",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:326"
+  },
+  {
+    "id": "personahub_1dxbvl3juk1oxob5s085daxd",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_84275",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:196"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_70085",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "personahub_jsylpa8sris400gva5rznift",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_79253",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:192"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_91839",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:112"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_10096",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "personahub_x6yrjxv1vtvyfdtmjnbd4y4b",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_84613",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_37719",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:22"
+  },
+  {
+    "id": "personahub_nh4ykmp4xz3supudphryb4o6",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_7skldx95eha0wfn3qy4cixyu",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_4184",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "personahub_ymshhabm3vu7v5nit3l625pl",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_test:196"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_51382",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_90473",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_validation:1"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_16265",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_1376",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_73787",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_19787",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:21"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_64780",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_2653",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_94626",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_44834",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:196"
+  },
+  {
+    "id": "personahub_3k95lr0x2byazylzaw8jct12",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_101362",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:195"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_58430",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_723",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:262"
+  },
+  {
+    "id": "personahub_h4nlsatgpylkl5goxsxm4x0j",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_46891",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:28"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_102357",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_5qu2tz3rwm3dwz1cb0eg4zjr",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_55013",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_20592",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_1lrxd2lollldumv65srpns1v",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_8295",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:28"
+  },
+  {
+    "id": "personahub_aputk8ffsywebhuu99hvhvm0",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:360"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_5182",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:230"
+  },
+  {
+    "id": "personahub_h9908yov0rjlzwc1f3ti253s",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_89579",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "personahub_ox3ti6udhbwzxrfemzx6qfzo",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_107026",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:40"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_27044",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_61596",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:18"
+  },
+  {
+    "id": "personahub_byfcuh73qslqe8y9mlle7rel",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_63718",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_24040",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_validation:8"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_42212",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:326"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_105742",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:351"
+  },
+  {
+    "id": "personahub_vim152yap97hlvndobxm6i1n",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_48847",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:196"
+  },
+  {
+    "id": "personahub_dfe4mo6pp3crxr5syaupyxid",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_67687",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_57372",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:41"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_99498",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:326"
+  },
+  {
+    "id": "personahub_n96qjy2gkhu28l3z4tkpnefl",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_9uwjhsl4l7xeyirwj71f7dlv",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_103562",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_48772",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:252"
+  },
+  {
+    "id": "personahub_e9fkcqa8hngoi058hnqt1vc0",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_21336",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:351"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_70936",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_104186",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_24860",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:196"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_31645",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_validation:13"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_5431",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_27432",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:0"
+  },
+  {
+    "id": "personahub_9kb6a3ljwoyb2clz1oum3wc3",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:120"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_98228",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_50443",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_94942",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_validation:2"
+  },
+  {
+    "id": "personahub_8dx4pdmj0pqukhhm3sbbi6z9",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_91062",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:262"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_21973",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_validation:86"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_17969",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_10819",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_validation:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_59313",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_39802",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:272"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_88922",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_106797",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:326"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_30413",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_68006",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_validation:8"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_50959",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:150"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_42890",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:132"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_82123",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_45986",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_rulq3o7uhwz6tvzda8cbutgi",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_czhghbrjci9n6zu70cpphiby",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_90292",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_33868",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_validation:2"
+  },
+  {
+    "id": "personahub_y76fgs1xzxonaagxlq61kn68",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_74372",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:176"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_43365",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:51"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_55764",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_43439",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_prompt:0"
+  },
+  {
+    "id": "personahub_ecwgcr0l05y1lfrbpduu18ah",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:120"
+  },
+  {
+    "id": "personahub_7aijbum3hv555frw8dukxamo",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_93860",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:159"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_57302",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:110"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_27043",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:18"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_33347",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "personahub_c4zila1x03acr8v9g86rw5e6",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "personahub_xscrejf9mo0mj9z5a3cwkm0d",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_51h3p3195grnxsj5mtsda6s5",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_test:138"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_54619",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:66"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_2545",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:33"
+  },
+  {
+    "id": "personahub_tt29t4cn9n66i9p0dnogzouq",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_32421",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:132"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_1740",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_8793",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_22161",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "personahub_pyac70m3an9yz9enlsjdd7ej",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_84160",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:488"
+  },
+  {
+    "id": "personahub_d8cwt5v8la3cfrb88obqyk4x",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_rudyobhrw6qnkh7u3ycffwzx",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "personahub_x90z2o6pnltrcq0t1814rsiq",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_yd67ts3kbzl73rchpnvredeg",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_71463",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:91"
+  },
+  {
+    "id": "personahub_891ag48phdjkf6zmtl2u5wo1",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_6744",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:146"
+  },
+  {
+    "id": "personahub_zawuw7jw509b8jybbdrx4yk8",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_7hnn4d3zff6p4gafbg2avpij",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:166"
+  },
+  {
+    "id": "personahub_5s8513u3cv17ehvm0a0dkrz9",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_19142",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_1ljgj3vycuz4epay5hyqqbbj",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:66"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_10658",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_80313",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:21"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_22930",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_3776",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_xiuijb2pe7wnej6fhbughr3a",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:66"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_23116",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_train:171"
+  },
+  {
+    "id": "personahub_pljl7bsa1d6a7u8v5zztx3yd",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_sanitized_train:19"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_100023",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:22"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_3038",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "math500:167"
+  },
+  {
+    "id": "personahub_scrna4ary63kofep66izxrzu",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:72"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_138",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:46"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_71159",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "math500:368"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_104463",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_full_test:321"
+  },
+  {
+    "id": "personahub_uel8ob5pcd43b7mr6z9mq93f",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp:37"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_70785",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:51"
+  },
+  {
+    "id": "personahub_95hp5q5x65w2xppzqofxwqe3",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:66"
+  },
+  {
+    "id": "personahub_8qzkjzig3yk6hnpp67e68tn2",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_full_train:66"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_105092",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp:48"
+  },
+  {
+    "id": "personahub_jvhxgr8envmbtn33lhwf6l2i",
+    "source": "ai2-adapt-dev/personahub_code_v2_34999",
+    "reference": "mbpp_sanitized_train:19"
+  },
+  {
+    "id": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated_38370",
+    "source": "ai2-adapt-dev/evol_codealpaca_heval_decontaminated",
+    "reference": "mbpp_sanitized_train:39"
+  }
+]

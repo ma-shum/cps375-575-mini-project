@@ -1,0 +1,85 @@
+Where every file of this folder comes from. Written on 2026-12-11 by the script that assembled the folder.
+README.md, checkpoints.json and this file were written for the folder. Every other file is an unchanged copy.
+Columns: the first 16 characters of the file's SHA-256, the file, its source.
+Branches are those of the team's repository: code-data at 8349c31, tulu_only at f9689e9, eva at d3f380b.
+
+62079f9e1931f137  README.md  <-  written for this folder with AI (Claude Code, model claude-fable-5-2) on 2026-12-11
+c5e9bdbe67c7c89b  checkpoints.json  <-  written for this folder from the run records and the two evaluation files
+93b5623d954b50dd  data/opencodeinstruct/strict/manifest.json  <-  working tree, not in git (written by data_preparation/prepare_opencodeinstruct.py on 2026-12-06; data/ is untracked): data/opencodeinstruct/strict/manifest.json
+6bafbe2e95e30c39  data/tulu_general/excluded_overlap.jsonl  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/excluded_overlap.jsonl
+3b358bcf145fc2b1  data/tulu_general/split_ids.jsonl  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/split_ids.jsonl
+887de6f3e33cc434  data/tulu_general/summary.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/summary.json
+e412027653262187  data/tulu_general/train.jsonl  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/train.jsonl
+e75ca36caeb90693  data/tulu_general/tulu_checkpoint.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/tulu_checkpoint.json
+9b21017288a5ef52  data/tulu_general/tulu_results.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_general/tulu_results.json
+1b0bff0e7669c975  data/tulu_multitask_16k/excluded_overlap.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_multitask_16k/excluded_overlap.json
+2398b2b7c17ef0a9  data/tulu_multitask_16k/sft_checkpoint.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_multitask_16k/sft_checkpoint.json
+de0ee1a1c432ac20  data/tulu_multitask_16k/summary.json  <-  branch tulu_only (Monet), commit f9689e9: data/tulu_multitask_16k/summary.json
+2547a7ee315c35dd  data_preparation/prepare_opencodeinstruct.py  <-  branch code-data, commit 8349c31: data_preparation/prepare_opencodeinstruct.py
+23d8d82c10018b25  data_preparation/test_prepare_opencodeinstruct.py  <-  branch code-data, commit 8349c31: data_preparation/test_prepare_opencodeinstruct.py
+e3b0c44298fc1c14  evaluation/__init__.py  <-  branch code-data, commit 8349c31: evaluation/__init__.py
+4a924e7c7a9b8563  evaluation/eval_all.py  <-  branch code-data, commit 8349c31: evaluation/eval_all.py
+26cfaa41478e67f4  evaluation/eval_code.py  <-  branch code-data, commit 8349c31: evaluation/eval_code.py
+3e8ba1c9a05223e4  evaluation/eval_ifeval.py  <-  branch code-data, commit 8349c31: evaluation/eval_ifeval.py
+5d5089dcd38249a9  evaluation/eval_math.py  <-  branch code-data, commit 8349c31: evaluation/eval_math.py
+3bc1bcab91793db8  evaluation/math_scorer.py  <-  branch code-data, commit 8349c31: evaluation/math_scorer.py
+5ebe39c2033360e6  evaluation/renderer_utils.py  <-  branch code-data, commit 8349c31: evaluation/renderer_utils.py
+3912084059f88796  evaluation/run_eval.sh  <-  branch code-data, commit 8349c31: evaluation/run_eval.sh
+21f1e68cb2cbcea0  evaluation/test_train_and_publish.py  <-  branch code-data, commit 8349c31: evaluation/test_train_and_publish.py
+0e4b3d383158b8a4  evaluation/train_and_publish.py  <-  branch code-data, commit 8349c31: evaluation/train_and_publish.py
+a890d0d446d571e2  evaluation/training_runs/strict-train-200_20261207-184657.json  <-  branch code-data, commit 8349c31: evaluation/training_runs/strict-train-200_20261207-184657.json
+8f4bfe855cc8b4ad  evaluation/training_runs/strict-train-8000_20261207-193439.json  <-  branch code-data, commit 8349c31: evaluation/training_runs/strict-train-8000_20261207-193439.json
+a4b2a4d148c8b9fd  evaluation/training_runs/strict-train-8000_eval.json  <-  branch code-data, commit 8349c31: evaluation/training_runs/strict-train-8000_eval.json
+3a702923e357f819  evaluation/training_runs/tulu-general-16k-epoch1_20261210-231719.json  <-  branch code-data, commit 8349c31: evaluation/training_runs/tulu-general-16k-epoch1_20261210-231719.json
+3f70b1609507858c  exploration/profile_opencodeinstruct.py  <-  branch code-data, commit 8349c31: exploration/profile_opencodeinstruct.py
+0d34f2d558777945  exploration/profile_output.txt  <-  branch code-data, commit 8349c31: exploration/profile_output.txt
+4eb3953134471f93  extension_results.json  <-  a copy of rl_extension/results/rl_gsm8k_math45x2_results.json (commit 8349c31)
+36717b59d6773591  larger_sft/README.md  <-  working tree, not in git (the folder larger_sft/ is untracked): larger_sft/README.md
+1c43f8020fab51ea  larger_sft/prepare_larger_file.py  <-  working tree, not in git (the folder larger_sft/ is untracked): larger_sft/prepare_larger_file.py
+4e1997624fa09837  larger_sft/run_tulu_only.py  <-  working tree, not in git (the folder larger_sft/ is untracked): larger_sft/run_tulu_only.py
+6e963ee7bd5425fa  requirements.txt  <-  branch code-data, commit 8349c31: requirements.txt
+7583e5952c60e465  rl_extension/README.md  <-  branch code-data, commit 8349c31: rl_extension/README.md
+df3ac0d6641673a4  rl_extension/compare_results.py  <-  branch code-data, commit 8349c31: rl_extension/compare_results.py
+3934fcf4acd3f1e9  rl_extension/compare_steps.py  <-  branch code-data, commit 8349c31: rl_extension/compare_steps.py
+42f42bf05bf1cdea  rl_extension/results/multitask_rl_gsm8k_math45_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/multitask_rl_gsm8k_math45_results.json
+4e915e30c1917b57  rl_extension/results/multitask_rl_gsm8k_math45x2_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/multitask_rl_gsm8k_math45x2_results.json
+7fcd3943beaaf086  rl_extension/results/multitask_rl_gsm8k_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/multitask_rl_gsm8k_results.json
+e1a8ad5da7f47743  rl_extension/results/rl_gsm8k_math45_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_math45_results.json
+4eb3953134471f93  rl_extension/results/rl_gsm8k_math45x2_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_math45x2_results.json
+9463089baa775453  rl_extension/results/rl_gsm8k_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_results.json
+dacc924f6b0a0593  rl_extension/results/rl_gsm8k_step10_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_step10_results.json
+5d3889b55adc4c6c  rl_extension/results/rl_gsm8k_step20_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_step20_results.json
+0ae9472a7050f9dd  rl_extension/results/rl_gsm8k_step30_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_gsm8k_step30_results.json
+9d81f5f59ea49fd8  rl_extension/results/rl_math_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_math_results.json
+235299c6854b6caa  rl_extension/results/rl_math_step10_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_math_step10_results.json
+ec941680c8e3f066  rl_extension/results/rl_math_step20_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_math_step20_results.json
+9d71004629b3ed51  rl_extension/results/rl_math_step30_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/rl_math_step30_results.json
+42a388a52ac50cc8  rl_extension/results/sft_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/sft_results.json
+422961fff58f1bfa  rl_extension/results/tulu16k_rl_gsm8k_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/tulu16k_rl_gsm8k_results.json
+e37a03f846addcc8  rl_extension/results/tulu16k_sft_results.json  <-  branch code-data, commit 8349c31: rl_extension/results/tulu16k_sft_results.json
+b118483ef3856152  rl_extension/runs/multitask-rl-gsm8k-math45_20261211-101355.json  <-  branch code-data, commit 8349c31: rl_extension/runs/multitask-rl-gsm8k-math45_20261211-101355.json
+3922baa788d77a09  rl_extension/runs/multitask-rl-gsm8k-math45x2_20261211-104105.json  <-  branch code-data, commit 8349c31: rl_extension/runs/multitask-rl-gsm8k-math45x2_20261211-104105.json
+194ea3622b71219a  rl_extension/runs/multitask-rl-gsm8k_20261211-094325.json  <-  branch code-data, commit 8349c31: rl_extension/runs/multitask-rl-gsm8k_20261211-094325.json
+fe66d573035c2387  rl_extension/runs/rl-gsm8k-math45_20261210-211905.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k-math45_20261210-211905.json
+4daeacbc028fe31c  rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k-math45x2_20261210-220346.json
+367f70fdc282eb1e  rl_extension/runs/rl-gsm8k_20261209-211507.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-gsm8k_20261209-211507.json
+67882f8ce45227e9  rl_extension/runs/rl-math-trial_20261209-215004.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-math-trial_20261209-215004.json
+c5bbe078cb2402ac  rl_extension/runs/rl-math_20261209-221332.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-math_20261209-221332.json
+3bb9da0c67134dcd  rl_extension/runs/rl-trial_20261209-155326.json  <-  branch code-data, commit 8349c31: rl_extension/runs/rl-trial_20261209-155326.json
+a6735f46742b26c2  rl_extension/runs/tulu16k-rl-gsm8k_20261210-233629.json  <-  branch code-data, commit 8349c31: rl_extension/runs/tulu16k-rl-gsm8k_20261210-233629.json
+0804d492dd1200e2  rl_extension/test_compare_results.py  <-  branch code-data, commit 8349c31: rl_extension/test_compare_results.py
+b66ff5224b8d41a9  rl_extension/test_compare_steps.py  <-  branch code-data, commit 8349c31: rl_extension/test_compare_steps.py
+9cdf63bf2d83c18a  rl_extension/test_train_rl.py  <-  branch code-data, commit 8349c31: rl_extension/test_train_rl.py
+a1c7261654f9884e  rl_extension/train_rl.py  <-  branch code-data, commit 8349c31: rl_extension/train_rl.py
+0b580cabd9a693ef  sft_baseline/prepare_tulu_decontaminated.py  <-  branch tulu_only (Monet), commit f9689e9: Tulu Only, No Code:Math/prepare_tulu_decontaminated.py
+4e1997624fa09837  sft_baseline/run_tulu_only.py  <-  branch tulu_only (Monet), commit f9689e9: Tulu Only, No Code:Math/run_tulu_only.py
+42a388a52ac50cc8  sft_results.json  <-  a copy of rl_extension/results/sft_results.json (commit 8349c31)
+1d9602e66d7b3491  supporting_results/base_model_results.json  <-  working tree, not in git (written by evaluation/eval_all.py on 2026-12-07; ignored by the course's .gitignore): evaluation/baseline_results.json
+78bec456c8bd85b7  supporting_results/gsm8k_sft_results.json  <-  branch eva (Eva), commit d3f380b: evaluation/submission.json
+9e35b4352d1417a1  supporting_results/multitask_sft_results.json  <-  branch tulu_only (Monet), commit f9689e9: evaluation/submission.json
+4878467668f4d513  tulu_multitask_sft/README.md  <-  branch tulu_only (Monet), commit f9689e9: tulu_multitask_sft/README.md
+c05bdb22d580c6a7  tulu_multitask_sft/build_tulu_multitask.py  <-  branch tulu_only (Monet), commit f9689e9: tulu_multitask_sft/build_tulu_multitask.py
+4e1997624fa09837  tulu_multitask_sft/run_tulu_only.py  <-  branch tulu_only (Monet), commit f9689e9: tulu_multitask_sft/run_tulu_only.py
+90f1f0aa0f67d085  tulu_multitask_sft/test_preprocessing.py  <-  branch tulu_only (Monet), commit f9689e9: tulu_multitask_sft/test_preprocessing.py
+5f800d12cb757562  tulu_multitask_sft/train_tulu_multitask.py  <-  branch tulu_only (Monet), commit f9689e9: tulu_multitask_sft/train_tulu_multitask.py
+(this file)       SOURCES.txt  <-  written for this folder
